@@ -97,6 +97,16 @@ describe("notes under a turn", () => {
   });
 });
 
+describe("what the agent says about the code it writes", () => {
+  it("never calls it audited, secure or safe for mainnet", () => {
+    expect(CODING_AGENT_SYSTEM).toContain(
+      'Never describe code you wrote, or a template, as "audited", "secure" or "safe for mainnet"',
+    );
+    expect(CODING_AGENT_SYSTEM).toContain("reviewed by AI, not independently audited");
+    expect(CODING_AGENT_SYSTEM).not.toMatch(/audited OpenZeppelin/i);
+  });
+});
+
 describe("what the agent knows about QIE", () => {
   it("has the real chain IDs and endpoints, and knows 5656 is another chain", () => {
     expect(CODING_AGENT_SYSTEM).toContain("QIE Mainnet: chain ID 1990 (hex 0x7c6)");
