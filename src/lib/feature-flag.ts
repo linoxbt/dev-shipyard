@@ -1,6 +1,5 @@
-// The one switch for what this deployment serves; see lib/features.ts. In a
-// module of its own, with no imports, so the hostname rules can read it too.
+// What this deployment serves. DevStation ships the Coding Agent alone; the
+// old console it grew out of has been removed from the code base. Kept as a
+// constant so the hostname rules and features.ts read one answer.
 
-/** True (the default): ship the Coding Agent alone, at "/". Set
- *  VITE_CODING_AGENT_ONLY=0 at build time to serve every feature. */
-export const CODING_AGENT_ONLY = String(import.meta.env.VITE_CODING_AGENT_ONLY ?? "1") !== "0";
+export const CODING_AGENT_ONLY = true;

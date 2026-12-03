@@ -4,15 +4,14 @@ import { ArrowUpRight, Github, Menu, Moon, Search, Sun, X, CornerDownLeft } from
 import { DOC_NAV, DOC_ORDER, normaliseDocPath, type DocLink } from "@/components/docs/nav";
 import { LogoMark } from "@/components/shared/Logo";
 import { useTheme } from "@/lib/theme";
-import { consoleHref, siteHref } from "@/lib/site-hosts";
-import { AGENT_PATH, CODING_AGENT_ONLY } from "@/lib/features";
+import { AGENT_PATH } from "@/lib/features";
 
 /** Where "home" and "open the app" lead: the agent itself when it is all this
  *  deployment serves (the marketing site and console are another product). */
-const APP_HOME = CODING_AGENT_ONLY ? AGENT_PATH : siteHref();
-const APP_HREF = CODING_AGENT_ONLY ? AGENT_PATH : consoleHref();
-const APP_LABEL = CODING_AGENT_ONLY ? "Open DevStation" : "Open Console";
-const DOCS_HOME = CODING_AGENT_ONLY ? "/docs/coding-agent" : "/docs";
+const APP_HOME = AGENT_PATH;
+const APP_HREF = AGENT_PATH;
+const APP_LABEL = "Open DevStation";
+const DOCS_HOME = "/docs/coding-agent";
 import { useDialog } from "@/components/shared/useDialog";
 
 // The documentation site. In production it is docs.devstation.online, with its
@@ -403,20 +402,9 @@ function DocsFooter() {
         <LogoMark className="h-5 w-5" /> DevStation
       </span>
       <nav className="flex flex-wrap gap-x-4 gap-y-1 sm:ml-auto">
-        {CODING_AGENT_ONLY ? (
-          <a href={APP_HOME} className="hover:text-foreground">
-            DevStation
-          </a>
-        ) : (
-          <>
-            <a href={siteHref()} className="hover:text-foreground">
-              devstation.online
-            </a>
-            <a href={consoleHref()} className="hover:text-foreground">
-              Console
-            </a>
-          </>
-        )}
+        <a href={APP_HOME} className="hover:text-foreground">
+          DevStation
+        </a>
         <Link to="/docs/cli/install" className="hover:text-foreground">
           Install the CLI
         </Link>

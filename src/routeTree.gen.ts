@@ -11,18 +11,12 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AccountRouteImport } from './routes/account'
-import { Route as ActivityRouteImport } from './routes/activity'
-import { Route as AnalyticsRouteImport } from './routes/analytics'
 import { Route as ConnectionsRouteImport } from './routes/connections'
 import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as CreditsRouteImport } from './routes/credits'
 import { Route as DocsRouteImport } from './routes/docs'
-import { Route as ExplorerRouteImport } from './routes/explorer'
 import { Route as FeedbackRouteImport } from './routes/feedback'
-import { Route as LeaderboardRouteImport } from './routes/leaderboard'
-import { Route as OverviewRouteImport } from './routes/overview'
 import { Route as PublishRouteImport } from './routes/publish'
-import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as UpdatesRouteImport } from './routes/updates'
 import { Route as AdminAccessRouteImport } from './routes/admin.access'
 import { Route as AdminFeedbackRouteImport } from './routes/admin.feedback'
@@ -30,63 +24,21 @@ import { Route as AdminLimitsRouteImport } from './routes/admin.limits'
 import { Route as AdminStatsRouteImport } from './routes/admin.stats'
 import { Route as AdminTemplatesRouteImport } from './routes/admin.templates'
 import { Route as ApiAccessRouteImport } from './routes/api.access'
-import { Route as ApiAccountRouteImport } from './routes/api.account'
-import { Route as ApiAgentRouteImport } from './routes/api.agent'
-import { Route as ApiAiRouteImport } from './routes/api.ai'
-import { Route as ApiAppsDeployRouteImport } from './routes/api.apps-deploy'
 import { Route as ApiBillingRouteImport } from './routes/api.billing'
-import { Route as ApiBuildRouteImport } from './routes/api.build'
 import { Route as ApiConnectorsRouteImport } from './routes/api.connectors'
 import { Route as ApiCreditsRouteImport } from './routes/api.credits'
 import { Route as ApiFeedbackRouteImport } from './routes/api.feedback'
 import { Route as ApiGithubRouteImport } from './routes/api.github'
 import { Route as ApiHealthRouteImport } from './routes/api.health'
-import { Route as ApiLabelRelayRouteImport } from './routes/api.label-relay'
-import { Route as ApiListingsRouteImport } from './routes/api.listings'
 import { Route as ApiMetricsRouteImport } from './routes/api.metrics'
 import { Route as ApiModelRouteImport } from './routes/api.model'
 import { Route as ApiPlanRouteImport } from './routes/api.plan'
 import { Route as ApiProjectsRouteImport } from './routes/api.projects'
-import { Route as ApiPublishRouteImport } from './routes/api.publish'
-import { Route as ApiRepoAgentRouteImport } from './routes/api.repo-agent'
 import { Route as ApiSitesRouteImport } from './routes/api.sites'
-import { Route as ApiSponsorTopupRouteImport } from './routes/api.sponsor-topup'
 import { Route as ApiTemplatesRouteImport } from './routes/api.templates'
 import { Route as ApiVersionRouteImport } from './routes/api.version'
 import { Route as ApiWorkspaceRouteImport } from './routes/api.workspace'
-import { Route as DevAddressRouteImport } from './routes/dev.$address'
-import { Route as DocsIndexRouteImport } from './routes/docs.index'
-import { Route as DocsAiRouteImport } from './routes/docs.ai'
-import { Route as DocsAppsRouteImport } from './routes/docs.apps'
 import { Route as DocsCodingAgentRouteImport } from './routes/docs.coding-agent'
-import { Route as DocsConsoleRouteImport } from './routes/docs.console'
-import { Route as DocsDashboardRouteImport } from './routes/docs.dashboard'
-import { Route as DocsEditorRouteImport } from './routes/docs.editor'
-import { Route as DocsExplorerRouteImport } from './routes/docs.explorer'
-import { Route as DocsFaqRouteImport } from './routes/docs.faq'
-import { Route as DocsLabelsRouteImport } from './routes/docs.labels'
-import { Route as DocsLaunchkitRouteImport } from './routes/docs.launchkit'
-import { Route as DocsMarketplaceRouteImport } from './routes/docs.marketplace'
-import { Route as DocsNetworksRouteImport } from './routes/docs.networks'
-import { Route as DocsQieIdRouteImport } from './routes/docs.qie-id'
-import { Route as DocsQuickstartRouteImport } from './routes/docs.quickstart'
-import { Route as DocsRegistriesRouteImport } from './routes/docs.registries'
-import { Route as DocsRoutebookRouteImport } from './routes/docs.routebook'
-import { Route as DocsSellingRouteImport } from './routes/docs.selling'
-import { Route as DocsVerificationRouteImport } from './routes/docs.verification'
-import { Route as DocsWalletsRouteImport } from './routes/docs.wallets'
-import { Route as ExplorerIndexRouteImport } from './routes/explorer.index'
-import { Route as ExplorerNetworkRouteImport } from './routes/explorer.$network'
-import { Route as LaunchkitAiRouteImport } from './routes/launchkit.ai'
-import { Route as LaunchkitAppBuilderRouteImport } from './routes/launchkit.app-builder'
-import { Route as LaunchkitCodingAgentRouteImport } from './routes/launchkit.coding-agent'
-import { Route as LaunchkitDeployRouteImport } from './routes/launchkit.deploy'
-import { Route as LaunchkitEditorRouteImport } from './routes/launchkit.editor'
-import { Route as LaunchkitMarketplaceRouteImport } from './routes/launchkit.marketplace'
-import { Route as LaunchkitProjectsRouteImport } from './routes/launchkit.projects'
-import { Route as RoutebookIndexRouteImport } from './routes/routebook.index'
-import { Route as RoutebookTxHashRouteImport } from './routes/routebook.$txHash'
-import { Route as RoutebookLabelsRouteImport } from './routes/routebook.labels'
 import { Route as ApiAccessSessionRouteImport } from './routes/api.access.session'
 import { Route as ApiAdminAccessRouteImport } from './routes/api.admin.access'
 import { Route as ApiAdminFeedbackRouteImport } from './routes/api.admin.feedback'
@@ -110,28 +62,8 @@ import { Route as DocsCliReferenceRouteImport } from './routes/docs.cli.referenc
 import { Route as DocsCliSessionsRouteImport } from './routes/docs.cli.sessions'
 import { Route as DocsCliTroubleshootingRouteImport } from './routes/docs.cli.troubleshooting'
 import { Route as DocsCliWorkspaceRouteImport } from './routes/docs.cli.workspace'
-import { Route as ExplorerNetworkIndexRouteImport } from './routes/explorer.$network.index'
-import { Route as ExplorerNetworkBlocksRouteImport } from './routes/explorer.$network.blocks'
-import { Route as ExplorerNetworkStatsRouteImport } from './routes/explorer.$network.stats'
-import { Route as ExplorerNetworkTokensRouteImport } from './routes/explorer.$network.tokens'
-import { Route as ExplorerNetworkTxnsRouteImport } from './routes/explorer.$network.txns'
-import { Route as ExplorerNetworkVerifyRouteImport } from './routes/explorer.$network.verify'
-import { Route as LaunchkitAppsIndexRouteImport } from './routes/launchkit.apps.index'
-import { Route as LaunchkitAppsIdRouteImport } from './routes/launchkit.apps.$id'
-import { Route as LaunchkitMarketplaceIndexRouteImport } from './routes/launchkit.marketplace.index'
-import { Route as LaunchkitMarketplaceListingIdRouteImport } from './routes/launchkit.marketplace.$listingId'
-import { Route as LaunchkitMarketplaceCreatorRouteImport } from './routes/launchkit.marketplace.creator'
-import { Route as LaunchkitMarketplaceLibraryRouteImport } from './routes/launchkit.marketplace.library'
-import { Route as LaunchkitMarketplaceSellRouteImport } from './routes/launchkit.marketplace.sell'
-import { Route as LaunchkitTemplatesIndexRouteImport } from './routes/launchkit.templates.index'
-import { Route as LaunchkitTemplatesIdRouteImport } from './routes/launchkit.templates.$id'
-import { Route as LaunchkitTemplatesSubmitRouteImport } from './routes/launchkit.templates.submit'
 import { Route as StatsSharedTokenRouteImport } from './routes/stats.shared.$token'
 import { Route as ApiOauthProviderCallbackRouteImport } from './routes/api.oauth.$provider.callback'
-import { Route as ExplorerNetworkAddressHashRouteImport } from './routes/explorer.$network.address.$hash'
-import { Route as ExplorerNetworkBlockHeightRouteImport } from './routes/explorer.$network.block.$height'
-import { Route as ExplorerNetworkTokenHashRouteImport } from './routes/explorer.$network.token.$hash'
-import { Route as ExplorerNetworkTxHashRouteImport } from './routes/explorer.$network.tx.$hash'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -141,16 +73,6 @@ const IndexRoute = IndexRouteImport.update({
 const AccountRoute = AccountRouteImport.update({
   id: '/account',
   path: '/account',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ActivityRoute = ActivityRouteImport.update({
-  id: '/activity',
-  path: '/activity',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AnalyticsRoute = AnalyticsRouteImport.update({
-  id: '/analytics',
-  path: '/analytics',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ConnectionsRoute = ConnectionsRouteImport.update({
@@ -173,34 +95,14 @@ const DocsRoute = DocsRouteImport.update({
   path: '/docs',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ExplorerRoute = ExplorerRouteImport.update({
-  id: '/explorer',
-  path: '/explorer',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const FeedbackRoute = FeedbackRouteImport.update({
   id: '/feedback',
   path: '/feedback',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LeaderboardRoute = LeaderboardRouteImport.update({
-  id: '/leaderboard',
-  path: '/leaderboard',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OverviewRoute = OverviewRouteImport.update({
-  id: '/overview',
-  path: '/overview',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PublishRoute = PublishRouteImport.update({
   id: '/publish',
   path: '/publish',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SettingsRoute = SettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const UpdatesRoute = UpdatesRouteImport.update({
@@ -238,34 +140,9 @@ const ApiAccessRoute = ApiAccessRouteImport.update({
   path: '/api/access',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiAccountRoute = ApiAccountRouteImport.update({
-  id: '/api/account',
-  path: '/api/account',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiAgentRoute = ApiAgentRouteImport.update({
-  id: '/api/agent',
-  path: '/api/agent',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiAiRoute = ApiAiRouteImport.update({
-  id: '/api/ai',
-  path: '/api/ai',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiAppsDeployRoute = ApiAppsDeployRouteImport.update({
-  id: '/api/apps-deploy',
-  path: '/api/apps-deploy',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiBillingRoute = ApiBillingRouteImport.update({
   id: '/api/billing',
   path: '/api/billing',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiBuildRoute = ApiBuildRouteImport.update({
-  id: '/api/build',
-  path: '/api/build',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiConnectorsRoute = ApiConnectorsRouteImport.update({
@@ -293,16 +170,6 @@ const ApiHealthRoute = ApiHealthRouteImport.update({
   path: '/api/health',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiLabelRelayRoute = ApiLabelRelayRouteImport.update({
-  id: '/api/label-relay',
-  path: '/api/label-relay',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiListingsRoute = ApiListingsRouteImport.update({
-  id: '/api/listings',
-  path: '/api/listings',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiMetricsRoute = ApiMetricsRouteImport.update({
   id: '/api/metrics',
   path: '/api/metrics',
@@ -323,24 +190,9 @@ const ApiProjectsRoute = ApiProjectsRouteImport.update({
   path: '/api/projects',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiPublishRoute = ApiPublishRouteImport.update({
-  id: '/api/publish',
-  path: '/api/publish',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiRepoAgentRoute = ApiRepoAgentRouteImport.update({
-  id: '/api/repo-agent',
-  path: '/api/repo-agent',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiSitesRoute = ApiSitesRouteImport.update({
   id: '/api/sites',
   path: '/api/sites',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiSponsorTopupRoute = ApiSponsorTopupRouteImport.update({
-  id: '/api/sponsor-topup',
-  path: '/api/sponsor-topup',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiTemplatesRoute = ApiTemplatesRouteImport.update({
@@ -358,170 +210,10 @@ const ApiWorkspaceRoute = ApiWorkspaceRouteImport.update({
   path: '/api/workspace',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DevAddressRoute = DevAddressRouteImport.update({
-  id: '/dev/$address',
-  path: '/dev/$address',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DocsIndexRoute = DocsIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => DocsRoute,
-} as any)
-const DocsAiRoute = DocsAiRouteImport.update({
-  id: '/ai',
-  path: '/ai',
-  getParentRoute: () => DocsRoute,
-} as any)
-const DocsAppsRoute = DocsAppsRouteImport.update({
-  id: '/apps',
-  path: '/apps',
-  getParentRoute: () => DocsRoute,
-} as any)
 const DocsCodingAgentRoute = DocsCodingAgentRouteImport.update({
   id: '/coding-agent',
   path: '/coding-agent',
   getParentRoute: () => DocsRoute,
-} as any)
-const DocsConsoleRoute = DocsConsoleRouteImport.update({
-  id: '/console',
-  path: '/console',
-  getParentRoute: () => DocsRoute,
-} as any)
-const DocsDashboardRoute = DocsDashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => DocsRoute,
-} as any)
-const DocsEditorRoute = DocsEditorRouteImport.update({
-  id: '/editor',
-  path: '/editor',
-  getParentRoute: () => DocsRoute,
-} as any)
-const DocsExplorerRoute = DocsExplorerRouteImport.update({
-  id: '/explorer',
-  path: '/explorer',
-  getParentRoute: () => DocsRoute,
-} as any)
-const DocsFaqRoute = DocsFaqRouteImport.update({
-  id: '/faq',
-  path: '/faq',
-  getParentRoute: () => DocsRoute,
-} as any)
-const DocsLabelsRoute = DocsLabelsRouteImport.update({
-  id: '/labels',
-  path: '/labels',
-  getParentRoute: () => DocsRoute,
-} as any)
-const DocsLaunchkitRoute = DocsLaunchkitRouteImport.update({
-  id: '/launchkit',
-  path: '/launchkit',
-  getParentRoute: () => DocsRoute,
-} as any)
-const DocsMarketplaceRoute = DocsMarketplaceRouteImport.update({
-  id: '/marketplace',
-  path: '/marketplace',
-  getParentRoute: () => DocsRoute,
-} as any)
-const DocsNetworksRoute = DocsNetworksRouteImport.update({
-  id: '/networks',
-  path: '/networks',
-  getParentRoute: () => DocsRoute,
-} as any)
-const DocsQieIdRoute = DocsQieIdRouteImport.update({
-  id: '/qie-id',
-  path: '/qie-id',
-  getParentRoute: () => DocsRoute,
-} as any)
-const DocsQuickstartRoute = DocsQuickstartRouteImport.update({
-  id: '/quickstart',
-  path: '/quickstart',
-  getParentRoute: () => DocsRoute,
-} as any)
-const DocsRegistriesRoute = DocsRegistriesRouteImport.update({
-  id: '/registries',
-  path: '/registries',
-  getParentRoute: () => DocsRoute,
-} as any)
-const DocsRoutebookRoute = DocsRoutebookRouteImport.update({
-  id: '/routebook',
-  path: '/routebook',
-  getParentRoute: () => DocsRoute,
-} as any)
-const DocsSellingRoute = DocsSellingRouteImport.update({
-  id: '/selling',
-  path: '/selling',
-  getParentRoute: () => DocsRoute,
-} as any)
-const DocsVerificationRoute = DocsVerificationRouteImport.update({
-  id: '/verification',
-  path: '/verification',
-  getParentRoute: () => DocsRoute,
-} as any)
-const DocsWalletsRoute = DocsWalletsRouteImport.update({
-  id: '/wallets',
-  path: '/wallets',
-  getParentRoute: () => DocsRoute,
-} as any)
-const ExplorerIndexRoute = ExplorerIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => ExplorerRoute,
-} as any)
-const ExplorerNetworkRoute = ExplorerNetworkRouteImport.update({
-  id: '/$network',
-  path: '/$network',
-  getParentRoute: () => ExplorerRoute,
-} as any)
-const LaunchkitAiRoute = LaunchkitAiRouteImport.update({
-  id: '/launchkit/ai',
-  path: '/launchkit/ai',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LaunchkitAppBuilderRoute = LaunchkitAppBuilderRouteImport.update({
-  id: '/launchkit/app-builder',
-  path: '/launchkit/app-builder',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LaunchkitCodingAgentRoute = LaunchkitCodingAgentRouteImport.update({
-  id: '/launchkit/coding-agent',
-  path: '/launchkit/coding-agent',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LaunchkitDeployRoute = LaunchkitDeployRouteImport.update({
-  id: '/launchkit/deploy',
-  path: '/launchkit/deploy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LaunchkitEditorRoute = LaunchkitEditorRouteImport.update({
-  id: '/launchkit/editor',
-  path: '/launchkit/editor',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LaunchkitMarketplaceRoute = LaunchkitMarketplaceRouteImport.update({
-  id: '/launchkit/marketplace',
-  path: '/launchkit/marketplace',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LaunchkitProjectsRoute = LaunchkitProjectsRouteImport.update({
-  id: '/launchkit/projects',
-  path: '/launchkit/projects',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RoutebookIndexRoute = RoutebookIndexRouteImport.update({
-  id: '/routebook/',
-  path: '/routebook/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RoutebookTxHashRoute = RoutebookTxHashRouteImport.update({
-  id: '/routebook/$txHash',
-  path: '/routebook/$txHash',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RoutebookLabelsRoute = RoutebookLabelsRouteImport.update({
-  id: '/routebook/labels',
-  path: '/routebook/labels',
-  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAccessSessionRoute = ApiAccessSessionRouteImport.update({
   id: '/session',
@@ -638,92 +330,6 @@ const DocsCliWorkspaceRoute = DocsCliWorkspaceRouteImport.update({
   path: '/cli/workspace',
   getParentRoute: () => DocsRoute,
 } as any)
-const ExplorerNetworkIndexRoute = ExplorerNetworkIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => ExplorerNetworkRoute,
-} as any)
-const ExplorerNetworkBlocksRoute = ExplorerNetworkBlocksRouteImport.update({
-  id: '/blocks',
-  path: '/blocks',
-  getParentRoute: () => ExplorerNetworkRoute,
-} as any)
-const ExplorerNetworkStatsRoute = ExplorerNetworkStatsRouteImport.update({
-  id: '/stats',
-  path: '/stats',
-  getParentRoute: () => ExplorerNetworkRoute,
-} as any)
-const ExplorerNetworkTokensRoute = ExplorerNetworkTokensRouteImport.update({
-  id: '/tokens',
-  path: '/tokens',
-  getParentRoute: () => ExplorerNetworkRoute,
-} as any)
-const ExplorerNetworkTxnsRoute = ExplorerNetworkTxnsRouteImport.update({
-  id: '/txns',
-  path: '/txns',
-  getParentRoute: () => ExplorerNetworkRoute,
-} as any)
-const ExplorerNetworkVerifyRoute = ExplorerNetworkVerifyRouteImport.update({
-  id: '/verify',
-  path: '/verify',
-  getParentRoute: () => ExplorerNetworkRoute,
-} as any)
-const LaunchkitAppsIndexRoute = LaunchkitAppsIndexRouteImport.update({
-  id: '/launchkit/apps/',
-  path: '/launchkit/apps/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LaunchkitAppsIdRoute = LaunchkitAppsIdRouteImport.update({
-  id: '/launchkit/apps/$id',
-  path: '/launchkit/apps/$id',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LaunchkitMarketplaceIndexRoute =
-  LaunchkitMarketplaceIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => LaunchkitMarketplaceRoute,
-  } as any)
-const LaunchkitMarketplaceListingIdRoute =
-  LaunchkitMarketplaceListingIdRouteImport.update({
-    id: '/$listingId',
-    path: '/$listingId',
-    getParentRoute: () => LaunchkitMarketplaceRoute,
-  } as any)
-const LaunchkitMarketplaceCreatorRoute =
-  LaunchkitMarketplaceCreatorRouteImport.update({
-    id: '/creator',
-    path: '/creator',
-    getParentRoute: () => LaunchkitMarketplaceRoute,
-  } as any)
-const LaunchkitMarketplaceLibraryRoute =
-  LaunchkitMarketplaceLibraryRouteImport.update({
-    id: '/library',
-    path: '/library',
-    getParentRoute: () => LaunchkitMarketplaceRoute,
-  } as any)
-const LaunchkitMarketplaceSellRoute =
-  LaunchkitMarketplaceSellRouteImport.update({
-    id: '/sell',
-    path: '/sell',
-    getParentRoute: () => LaunchkitMarketplaceRoute,
-  } as any)
-const LaunchkitTemplatesIndexRoute = LaunchkitTemplatesIndexRouteImport.update({
-  id: '/launchkit/templates/',
-  path: '/launchkit/templates/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LaunchkitTemplatesIdRoute = LaunchkitTemplatesIdRouteImport.update({
-  id: '/launchkit/templates/$id',
-  path: '/launchkit/templates/$id',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LaunchkitTemplatesSubmitRoute =
-  LaunchkitTemplatesSubmitRouteImport.update({
-    id: '/launchkit/templates/submit',
-    path: '/launchkit/templates/submit',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const StatsSharedTokenRoute = StatsSharedTokenRouteImport.update({
   id: '/stats/shared/$token',
   path: '/stats/shared/$token',
@@ -735,45 +341,16 @@ const ApiOauthProviderCallbackRoute =
     path: '/callback',
     getParentRoute: () => ApiOauthProviderRoute,
   } as any)
-const ExplorerNetworkAddressHashRoute =
-  ExplorerNetworkAddressHashRouteImport.update({
-    id: '/address/$hash',
-    path: '/address/$hash',
-    getParentRoute: () => ExplorerNetworkRoute,
-  } as any)
-const ExplorerNetworkBlockHeightRoute =
-  ExplorerNetworkBlockHeightRouteImport.update({
-    id: '/block/$height',
-    path: '/block/$height',
-    getParentRoute: () => ExplorerNetworkRoute,
-  } as any)
-const ExplorerNetworkTokenHashRoute =
-  ExplorerNetworkTokenHashRouteImport.update({
-    id: '/token/$hash',
-    path: '/token/$hash',
-    getParentRoute: () => ExplorerNetworkRoute,
-  } as any)
-const ExplorerNetworkTxHashRoute = ExplorerNetworkTxHashRouteImport.update({
-  id: '/tx/$hash',
-  path: '/tx/$hash',
-  getParentRoute: () => ExplorerNetworkRoute,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
-  '/activity': typeof ActivityRoute
-  '/analytics': typeof AnalyticsRoute
   '/connections': typeof ConnectionsRoute
   '/cookies': typeof CookiesRoute
   '/credits': typeof CreditsRoute
   '/docs': typeof DocsRouteWithChildren
-  '/explorer': typeof ExplorerRouteWithChildren
   '/feedback': typeof FeedbackRoute
-  '/leaderboard': typeof LeaderboardRoute
-  '/overview': typeof OverviewRoute
   '/publish': typeof PublishRoute
-  '/settings': typeof SettingsRoute
   '/updates': typeof UpdatesRoute
   '/admin/access': typeof AdminAccessRoute
   '/admin/feedback': typeof AdminFeedbackRoute
@@ -781,63 +358,21 @@ export interface FileRoutesByFullPath {
   '/admin/stats': typeof AdminStatsRoute
   '/admin/templates': typeof AdminTemplatesRoute
   '/api/access': typeof ApiAccessRouteWithChildren
-  '/api/account': typeof ApiAccountRoute
-  '/api/agent': typeof ApiAgentRoute
-  '/api/ai': typeof ApiAiRoute
-  '/api/apps-deploy': typeof ApiAppsDeployRoute
   '/api/billing': typeof ApiBillingRoute
-  '/api/build': typeof ApiBuildRoute
   '/api/connectors': typeof ApiConnectorsRoute
   '/api/credits': typeof ApiCreditsRoute
   '/api/feedback': typeof ApiFeedbackRoute
   '/api/github': typeof ApiGithubRouteWithChildren
   '/api/health': typeof ApiHealthRoute
-  '/api/label-relay': typeof ApiLabelRelayRoute
-  '/api/listings': typeof ApiListingsRoute
   '/api/metrics': typeof ApiMetricsRoute
   '/api/model': typeof ApiModelRouteWithChildren
   '/api/plan': typeof ApiPlanRoute
   '/api/projects': typeof ApiProjectsRoute
-  '/api/publish': typeof ApiPublishRoute
-  '/api/repo-agent': typeof ApiRepoAgentRoute
   '/api/sites': typeof ApiSitesRoute
-  '/api/sponsor-topup': typeof ApiSponsorTopupRoute
   '/api/templates': typeof ApiTemplatesRoute
   '/api/version': typeof ApiVersionRoute
   '/api/workspace': typeof ApiWorkspaceRoute
-  '/dev/$address': typeof DevAddressRoute
-  '/docs/ai': typeof DocsAiRoute
-  '/docs/apps': typeof DocsAppsRoute
   '/docs/coding-agent': typeof DocsCodingAgentRoute
-  '/docs/console': typeof DocsConsoleRoute
-  '/docs/dashboard': typeof DocsDashboardRoute
-  '/docs/editor': typeof DocsEditorRoute
-  '/docs/explorer': typeof DocsExplorerRoute
-  '/docs/faq': typeof DocsFaqRoute
-  '/docs/labels': typeof DocsLabelsRoute
-  '/docs/launchkit': typeof DocsLaunchkitRoute
-  '/docs/marketplace': typeof DocsMarketplaceRoute
-  '/docs/networks': typeof DocsNetworksRoute
-  '/docs/qie-id': typeof DocsQieIdRoute
-  '/docs/quickstart': typeof DocsQuickstartRoute
-  '/docs/registries': typeof DocsRegistriesRoute
-  '/docs/routebook': typeof DocsRoutebookRoute
-  '/docs/selling': typeof DocsSellingRoute
-  '/docs/verification': typeof DocsVerificationRoute
-  '/docs/wallets': typeof DocsWalletsRoute
-  '/explorer/$network': typeof ExplorerNetworkRouteWithChildren
-  '/launchkit/ai': typeof LaunchkitAiRoute
-  '/launchkit/app-builder': typeof LaunchkitAppBuilderRoute
-  '/launchkit/coding-agent': typeof LaunchkitCodingAgentRoute
-  '/launchkit/deploy': typeof LaunchkitDeployRoute
-  '/launchkit/editor': typeof LaunchkitEditorRoute
-  '/launchkit/marketplace': typeof LaunchkitMarketplaceRouteWithChildren
-  '/launchkit/projects': typeof LaunchkitProjectsRoute
-  '/routebook/$txHash': typeof RoutebookTxHashRoute
-  '/routebook/labels': typeof RoutebookLabelsRoute
-  '/docs/': typeof DocsIndexRoute
-  '/explorer/': typeof ExplorerIndexRoute
-  '/routebook/': typeof RoutebookIndexRoute
   '/api/access/session': typeof ApiAccessSessionRoute
   '/api/admin/access': typeof ApiAdminAccessRoute
   '/api/admin/feedback': typeof ApiAdminFeedbackRoute
@@ -860,43 +395,19 @@ export interface FileRoutesByFullPath {
   '/docs/cli/sessions': typeof DocsCliSessionsRoute
   '/docs/cli/troubleshooting': typeof DocsCliTroubleshootingRoute
   '/docs/cli/workspace': typeof DocsCliWorkspaceRoute
-  '/explorer/$network/blocks': typeof ExplorerNetworkBlocksRoute
-  '/explorer/$network/stats': typeof ExplorerNetworkStatsRoute
-  '/explorer/$network/tokens': typeof ExplorerNetworkTokensRoute
-  '/explorer/$network/txns': typeof ExplorerNetworkTxnsRoute
-  '/explorer/$network/verify': typeof ExplorerNetworkVerifyRoute
-  '/launchkit/apps/$id': typeof LaunchkitAppsIdRoute
-  '/launchkit/marketplace/$listingId': typeof LaunchkitMarketplaceListingIdRoute
-  '/launchkit/marketplace/creator': typeof LaunchkitMarketplaceCreatorRoute
-  '/launchkit/marketplace/library': typeof LaunchkitMarketplaceLibraryRoute
-  '/launchkit/marketplace/sell': typeof LaunchkitMarketplaceSellRoute
-  '/launchkit/templates/$id': typeof LaunchkitTemplatesIdRoute
-  '/launchkit/templates/submit': typeof LaunchkitTemplatesSubmitRoute
   '/stats/shared/$token': typeof StatsSharedTokenRoute
   '/docs/cli/': typeof DocsCliIndexRoute
-  '/explorer/$network/': typeof ExplorerNetworkIndexRoute
-  '/launchkit/apps/': typeof LaunchkitAppsIndexRoute
-  '/launchkit/marketplace/': typeof LaunchkitMarketplaceIndexRoute
-  '/launchkit/templates/': typeof LaunchkitTemplatesIndexRoute
   '/api/oauth/$provider/callback': typeof ApiOauthProviderCallbackRoute
-  '/explorer/$network/address/$hash': typeof ExplorerNetworkAddressHashRoute
-  '/explorer/$network/block/$height': typeof ExplorerNetworkBlockHeightRoute
-  '/explorer/$network/token/$hash': typeof ExplorerNetworkTokenHashRoute
-  '/explorer/$network/tx/$hash': typeof ExplorerNetworkTxHashRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
-  '/activity': typeof ActivityRoute
-  '/analytics': typeof AnalyticsRoute
   '/connections': typeof ConnectionsRoute
   '/cookies': typeof CookiesRoute
   '/credits': typeof CreditsRoute
+  '/docs': typeof DocsRouteWithChildren
   '/feedback': typeof FeedbackRoute
-  '/leaderboard': typeof LeaderboardRoute
-  '/overview': typeof OverviewRoute
   '/publish': typeof PublishRoute
-  '/settings': typeof SettingsRoute
   '/updates': typeof UpdatesRoute
   '/admin/access': typeof AdminAccessRoute
   '/admin/feedback': typeof AdminFeedbackRoute
@@ -904,61 +415,21 @@ export interface FileRoutesByTo {
   '/admin/stats': typeof AdminStatsRoute
   '/admin/templates': typeof AdminTemplatesRoute
   '/api/access': typeof ApiAccessRouteWithChildren
-  '/api/account': typeof ApiAccountRoute
-  '/api/agent': typeof ApiAgentRoute
-  '/api/ai': typeof ApiAiRoute
-  '/api/apps-deploy': typeof ApiAppsDeployRoute
   '/api/billing': typeof ApiBillingRoute
-  '/api/build': typeof ApiBuildRoute
   '/api/connectors': typeof ApiConnectorsRoute
   '/api/credits': typeof ApiCreditsRoute
   '/api/feedback': typeof ApiFeedbackRoute
   '/api/github': typeof ApiGithubRouteWithChildren
   '/api/health': typeof ApiHealthRoute
-  '/api/label-relay': typeof ApiLabelRelayRoute
-  '/api/listings': typeof ApiListingsRoute
   '/api/metrics': typeof ApiMetricsRoute
   '/api/model': typeof ApiModelRouteWithChildren
   '/api/plan': typeof ApiPlanRoute
   '/api/projects': typeof ApiProjectsRoute
-  '/api/publish': typeof ApiPublishRoute
-  '/api/repo-agent': typeof ApiRepoAgentRoute
   '/api/sites': typeof ApiSitesRoute
-  '/api/sponsor-topup': typeof ApiSponsorTopupRoute
   '/api/templates': typeof ApiTemplatesRoute
   '/api/version': typeof ApiVersionRoute
   '/api/workspace': typeof ApiWorkspaceRoute
-  '/dev/$address': typeof DevAddressRoute
-  '/docs/ai': typeof DocsAiRoute
-  '/docs/apps': typeof DocsAppsRoute
   '/docs/coding-agent': typeof DocsCodingAgentRoute
-  '/docs/console': typeof DocsConsoleRoute
-  '/docs/dashboard': typeof DocsDashboardRoute
-  '/docs/editor': typeof DocsEditorRoute
-  '/docs/explorer': typeof DocsExplorerRoute
-  '/docs/faq': typeof DocsFaqRoute
-  '/docs/labels': typeof DocsLabelsRoute
-  '/docs/launchkit': typeof DocsLaunchkitRoute
-  '/docs/marketplace': typeof DocsMarketplaceRoute
-  '/docs/networks': typeof DocsNetworksRoute
-  '/docs/qie-id': typeof DocsQieIdRoute
-  '/docs/quickstart': typeof DocsQuickstartRoute
-  '/docs/registries': typeof DocsRegistriesRoute
-  '/docs/routebook': typeof DocsRoutebookRoute
-  '/docs/selling': typeof DocsSellingRoute
-  '/docs/verification': typeof DocsVerificationRoute
-  '/docs/wallets': typeof DocsWalletsRoute
-  '/launchkit/ai': typeof LaunchkitAiRoute
-  '/launchkit/app-builder': typeof LaunchkitAppBuilderRoute
-  '/launchkit/coding-agent': typeof LaunchkitCodingAgentRoute
-  '/launchkit/deploy': typeof LaunchkitDeployRoute
-  '/launchkit/editor': typeof LaunchkitEditorRoute
-  '/launchkit/projects': typeof LaunchkitProjectsRoute
-  '/routebook/$txHash': typeof RoutebookTxHashRoute
-  '/routebook/labels': typeof RoutebookLabelsRoute
-  '/docs': typeof DocsIndexRoute
-  '/explorer': typeof ExplorerIndexRoute
-  '/routebook': typeof RoutebookIndexRoute
   '/api/access/session': typeof ApiAccessSessionRoute
   '/api/admin/access': typeof ApiAdminAccessRoute
   '/api/admin/feedback': typeof ApiAdminFeedbackRoute
@@ -981,46 +452,20 @@ export interface FileRoutesByTo {
   '/docs/cli/sessions': typeof DocsCliSessionsRoute
   '/docs/cli/troubleshooting': typeof DocsCliTroubleshootingRoute
   '/docs/cli/workspace': typeof DocsCliWorkspaceRoute
-  '/explorer/$network/blocks': typeof ExplorerNetworkBlocksRoute
-  '/explorer/$network/stats': typeof ExplorerNetworkStatsRoute
-  '/explorer/$network/tokens': typeof ExplorerNetworkTokensRoute
-  '/explorer/$network/txns': typeof ExplorerNetworkTxnsRoute
-  '/explorer/$network/verify': typeof ExplorerNetworkVerifyRoute
-  '/launchkit/apps/$id': typeof LaunchkitAppsIdRoute
-  '/launchkit/marketplace/$listingId': typeof LaunchkitMarketplaceListingIdRoute
-  '/launchkit/marketplace/creator': typeof LaunchkitMarketplaceCreatorRoute
-  '/launchkit/marketplace/library': typeof LaunchkitMarketplaceLibraryRoute
-  '/launchkit/marketplace/sell': typeof LaunchkitMarketplaceSellRoute
-  '/launchkit/templates/$id': typeof LaunchkitTemplatesIdRoute
-  '/launchkit/templates/submit': typeof LaunchkitTemplatesSubmitRoute
   '/stats/shared/$token': typeof StatsSharedTokenRoute
   '/docs/cli': typeof DocsCliIndexRoute
-  '/explorer/$network': typeof ExplorerNetworkIndexRoute
-  '/launchkit/apps': typeof LaunchkitAppsIndexRoute
-  '/launchkit/marketplace': typeof LaunchkitMarketplaceIndexRoute
-  '/launchkit/templates': typeof LaunchkitTemplatesIndexRoute
   '/api/oauth/$provider/callback': typeof ApiOauthProviderCallbackRoute
-  '/explorer/$network/address/$hash': typeof ExplorerNetworkAddressHashRoute
-  '/explorer/$network/block/$height': typeof ExplorerNetworkBlockHeightRoute
-  '/explorer/$network/token/$hash': typeof ExplorerNetworkTokenHashRoute
-  '/explorer/$network/tx/$hash': typeof ExplorerNetworkTxHashRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
-  '/activity': typeof ActivityRoute
-  '/analytics': typeof AnalyticsRoute
   '/connections': typeof ConnectionsRoute
   '/cookies': typeof CookiesRoute
   '/credits': typeof CreditsRoute
   '/docs': typeof DocsRouteWithChildren
-  '/explorer': typeof ExplorerRouteWithChildren
   '/feedback': typeof FeedbackRoute
-  '/leaderboard': typeof LeaderboardRoute
-  '/overview': typeof OverviewRoute
   '/publish': typeof PublishRoute
-  '/settings': typeof SettingsRoute
   '/updates': typeof UpdatesRoute
   '/admin/access': typeof AdminAccessRoute
   '/admin/feedback': typeof AdminFeedbackRoute
@@ -1028,63 +473,21 @@ export interface FileRoutesById {
   '/admin/stats': typeof AdminStatsRoute
   '/admin/templates': typeof AdminTemplatesRoute
   '/api/access': typeof ApiAccessRouteWithChildren
-  '/api/account': typeof ApiAccountRoute
-  '/api/agent': typeof ApiAgentRoute
-  '/api/ai': typeof ApiAiRoute
-  '/api/apps-deploy': typeof ApiAppsDeployRoute
   '/api/billing': typeof ApiBillingRoute
-  '/api/build': typeof ApiBuildRoute
   '/api/connectors': typeof ApiConnectorsRoute
   '/api/credits': typeof ApiCreditsRoute
   '/api/feedback': typeof ApiFeedbackRoute
   '/api/github': typeof ApiGithubRouteWithChildren
   '/api/health': typeof ApiHealthRoute
-  '/api/label-relay': typeof ApiLabelRelayRoute
-  '/api/listings': typeof ApiListingsRoute
   '/api/metrics': typeof ApiMetricsRoute
   '/api/model': typeof ApiModelRouteWithChildren
   '/api/plan': typeof ApiPlanRoute
   '/api/projects': typeof ApiProjectsRoute
-  '/api/publish': typeof ApiPublishRoute
-  '/api/repo-agent': typeof ApiRepoAgentRoute
   '/api/sites': typeof ApiSitesRoute
-  '/api/sponsor-topup': typeof ApiSponsorTopupRoute
   '/api/templates': typeof ApiTemplatesRoute
   '/api/version': typeof ApiVersionRoute
   '/api/workspace': typeof ApiWorkspaceRoute
-  '/dev/$address': typeof DevAddressRoute
-  '/docs/ai': typeof DocsAiRoute
-  '/docs/apps': typeof DocsAppsRoute
   '/docs/coding-agent': typeof DocsCodingAgentRoute
-  '/docs/console': typeof DocsConsoleRoute
-  '/docs/dashboard': typeof DocsDashboardRoute
-  '/docs/editor': typeof DocsEditorRoute
-  '/docs/explorer': typeof DocsExplorerRoute
-  '/docs/faq': typeof DocsFaqRoute
-  '/docs/labels': typeof DocsLabelsRoute
-  '/docs/launchkit': typeof DocsLaunchkitRoute
-  '/docs/marketplace': typeof DocsMarketplaceRoute
-  '/docs/networks': typeof DocsNetworksRoute
-  '/docs/qie-id': typeof DocsQieIdRoute
-  '/docs/quickstart': typeof DocsQuickstartRoute
-  '/docs/registries': typeof DocsRegistriesRoute
-  '/docs/routebook': typeof DocsRoutebookRoute
-  '/docs/selling': typeof DocsSellingRoute
-  '/docs/verification': typeof DocsVerificationRoute
-  '/docs/wallets': typeof DocsWalletsRoute
-  '/explorer/$network': typeof ExplorerNetworkRouteWithChildren
-  '/launchkit/ai': typeof LaunchkitAiRoute
-  '/launchkit/app-builder': typeof LaunchkitAppBuilderRoute
-  '/launchkit/coding-agent': typeof LaunchkitCodingAgentRoute
-  '/launchkit/deploy': typeof LaunchkitDeployRoute
-  '/launchkit/editor': typeof LaunchkitEditorRoute
-  '/launchkit/marketplace': typeof LaunchkitMarketplaceRouteWithChildren
-  '/launchkit/projects': typeof LaunchkitProjectsRoute
-  '/routebook/$txHash': typeof RoutebookTxHashRoute
-  '/routebook/labels': typeof RoutebookLabelsRoute
-  '/docs/': typeof DocsIndexRoute
-  '/explorer/': typeof ExplorerIndexRoute
-  '/routebook/': typeof RoutebookIndexRoute
   '/api/access/session': typeof ApiAccessSessionRoute
   '/api/admin/access': typeof ApiAdminAccessRoute
   '/api/admin/feedback': typeof ApiAdminFeedbackRoute
@@ -1107,47 +510,21 @@ export interface FileRoutesById {
   '/docs/cli/sessions': typeof DocsCliSessionsRoute
   '/docs/cli/troubleshooting': typeof DocsCliTroubleshootingRoute
   '/docs/cli/workspace': typeof DocsCliWorkspaceRoute
-  '/explorer/$network/blocks': typeof ExplorerNetworkBlocksRoute
-  '/explorer/$network/stats': typeof ExplorerNetworkStatsRoute
-  '/explorer/$network/tokens': typeof ExplorerNetworkTokensRoute
-  '/explorer/$network/txns': typeof ExplorerNetworkTxnsRoute
-  '/explorer/$network/verify': typeof ExplorerNetworkVerifyRoute
-  '/launchkit/apps/$id': typeof LaunchkitAppsIdRoute
-  '/launchkit/marketplace/$listingId': typeof LaunchkitMarketplaceListingIdRoute
-  '/launchkit/marketplace/creator': typeof LaunchkitMarketplaceCreatorRoute
-  '/launchkit/marketplace/library': typeof LaunchkitMarketplaceLibraryRoute
-  '/launchkit/marketplace/sell': typeof LaunchkitMarketplaceSellRoute
-  '/launchkit/templates/$id': typeof LaunchkitTemplatesIdRoute
-  '/launchkit/templates/submit': typeof LaunchkitTemplatesSubmitRoute
   '/stats/shared/$token': typeof StatsSharedTokenRoute
   '/docs/cli/': typeof DocsCliIndexRoute
-  '/explorer/$network/': typeof ExplorerNetworkIndexRoute
-  '/launchkit/apps/': typeof LaunchkitAppsIndexRoute
-  '/launchkit/marketplace/': typeof LaunchkitMarketplaceIndexRoute
-  '/launchkit/templates/': typeof LaunchkitTemplatesIndexRoute
   '/api/oauth/$provider/callback': typeof ApiOauthProviderCallbackRoute
-  '/explorer/$network/address/$hash': typeof ExplorerNetworkAddressHashRoute
-  '/explorer/$network/block/$height': typeof ExplorerNetworkBlockHeightRoute
-  '/explorer/$network/token/$hash': typeof ExplorerNetworkTokenHashRoute
-  '/explorer/$network/tx/$hash': typeof ExplorerNetworkTxHashRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/account'
-    | '/activity'
-    | '/analytics'
     | '/connections'
     | '/cookies'
     | '/credits'
     | '/docs'
-    | '/explorer'
     | '/feedback'
-    | '/leaderboard'
-    | '/overview'
     | '/publish'
-    | '/settings'
     | '/updates'
     | '/admin/access'
     | '/admin/feedback'
@@ -1155,63 +532,21 @@ export interface FileRouteTypes {
     | '/admin/stats'
     | '/admin/templates'
     | '/api/access'
-    | '/api/account'
-    | '/api/agent'
-    | '/api/ai'
-    | '/api/apps-deploy'
     | '/api/billing'
-    | '/api/build'
     | '/api/connectors'
     | '/api/credits'
     | '/api/feedback'
     | '/api/github'
     | '/api/health'
-    | '/api/label-relay'
-    | '/api/listings'
     | '/api/metrics'
     | '/api/model'
     | '/api/plan'
     | '/api/projects'
-    | '/api/publish'
-    | '/api/repo-agent'
     | '/api/sites'
-    | '/api/sponsor-topup'
     | '/api/templates'
     | '/api/version'
     | '/api/workspace'
-    | '/dev/$address'
-    | '/docs/ai'
-    | '/docs/apps'
     | '/docs/coding-agent'
-    | '/docs/console'
-    | '/docs/dashboard'
-    | '/docs/editor'
-    | '/docs/explorer'
-    | '/docs/faq'
-    | '/docs/labels'
-    | '/docs/launchkit'
-    | '/docs/marketplace'
-    | '/docs/networks'
-    | '/docs/qie-id'
-    | '/docs/quickstart'
-    | '/docs/registries'
-    | '/docs/routebook'
-    | '/docs/selling'
-    | '/docs/verification'
-    | '/docs/wallets'
-    | '/explorer/$network'
-    | '/launchkit/ai'
-    | '/launchkit/app-builder'
-    | '/launchkit/coding-agent'
-    | '/launchkit/deploy'
-    | '/launchkit/editor'
-    | '/launchkit/marketplace'
-    | '/launchkit/projects'
-    | '/routebook/$txHash'
-    | '/routebook/labels'
-    | '/docs/'
-    | '/explorer/'
-    | '/routebook/'
     | '/api/access/session'
     | '/api/admin/access'
     | '/api/admin/feedback'
@@ -1234,43 +569,19 @@ export interface FileRouteTypes {
     | '/docs/cli/sessions'
     | '/docs/cli/troubleshooting'
     | '/docs/cli/workspace'
-    | '/explorer/$network/blocks'
-    | '/explorer/$network/stats'
-    | '/explorer/$network/tokens'
-    | '/explorer/$network/txns'
-    | '/explorer/$network/verify'
-    | '/launchkit/apps/$id'
-    | '/launchkit/marketplace/$listingId'
-    | '/launchkit/marketplace/creator'
-    | '/launchkit/marketplace/library'
-    | '/launchkit/marketplace/sell'
-    | '/launchkit/templates/$id'
-    | '/launchkit/templates/submit'
     | '/stats/shared/$token'
     | '/docs/cli/'
-    | '/explorer/$network/'
-    | '/launchkit/apps/'
-    | '/launchkit/marketplace/'
-    | '/launchkit/templates/'
     | '/api/oauth/$provider/callback'
-    | '/explorer/$network/address/$hash'
-    | '/explorer/$network/block/$height'
-    | '/explorer/$network/token/$hash'
-    | '/explorer/$network/tx/$hash'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/account'
-    | '/activity'
-    | '/analytics'
     | '/connections'
     | '/cookies'
     | '/credits'
+    | '/docs'
     | '/feedback'
-    | '/leaderboard'
-    | '/overview'
     | '/publish'
-    | '/settings'
     | '/updates'
     | '/admin/access'
     | '/admin/feedback'
@@ -1278,61 +589,21 @@ export interface FileRouteTypes {
     | '/admin/stats'
     | '/admin/templates'
     | '/api/access'
-    | '/api/account'
-    | '/api/agent'
-    | '/api/ai'
-    | '/api/apps-deploy'
     | '/api/billing'
-    | '/api/build'
     | '/api/connectors'
     | '/api/credits'
     | '/api/feedback'
     | '/api/github'
     | '/api/health'
-    | '/api/label-relay'
-    | '/api/listings'
     | '/api/metrics'
     | '/api/model'
     | '/api/plan'
     | '/api/projects'
-    | '/api/publish'
-    | '/api/repo-agent'
     | '/api/sites'
-    | '/api/sponsor-topup'
     | '/api/templates'
     | '/api/version'
     | '/api/workspace'
-    | '/dev/$address'
-    | '/docs/ai'
-    | '/docs/apps'
     | '/docs/coding-agent'
-    | '/docs/console'
-    | '/docs/dashboard'
-    | '/docs/editor'
-    | '/docs/explorer'
-    | '/docs/faq'
-    | '/docs/labels'
-    | '/docs/launchkit'
-    | '/docs/marketplace'
-    | '/docs/networks'
-    | '/docs/qie-id'
-    | '/docs/quickstart'
-    | '/docs/registries'
-    | '/docs/routebook'
-    | '/docs/selling'
-    | '/docs/verification'
-    | '/docs/wallets'
-    | '/launchkit/ai'
-    | '/launchkit/app-builder'
-    | '/launchkit/coding-agent'
-    | '/launchkit/deploy'
-    | '/launchkit/editor'
-    | '/launchkit/projects'
-    | '/routebook/$txHash'
-    | '/routebook/labels'
-    | '/docs'
-    | '/explorer'
-    | '/routebook'
     | '/api/access/session'
     | '/api/admin/access'
     | '/api/admin/feedback'
@@ -1355,45 +626,19 @@ export interface FileRouteTypes {
     | '/docs/cli/sessions'
     | '/docs/cli/troubleshooting'
     | '/docs/cli/workspace'
-    | '/explorer/$network/blocks'
-    | '/explorer/$network/stats'
-    | '/explorer/$network/tokens'
-    | '/explorer/$network/txns'
-    | '/explorer/$network/verify'
-    | '/launchkit/apps/$id'
-    | '/launchkit/marketplace/$listingId'
-    | '/launchkit/marketplace/creator'
-    | '/launchkit/marketplace/library'
-    | '/launchkit/marketplace/sell'
-    | '/launchkit/templates/$id'
-    | '/launchkit/templates/submit'
     | '/stats/shared/$token'
     | '/docs/cli'
-    | '/explorer/$network'
-    | '/launchkit/apps'
-    | '/launchkit/marketplace'
-    | '/launchkit/templates'
     | '/api/oauth/$provider/callback'
-    | '/explorer/$network/address/$hash'
-    | '/explorer/$network/block/$height'
-    | '/explorer/$network/token/$hash'
-    | '/explorer/$network/tx/$hash'
   id:
     | '__root__'
     | '/'
     | '/account'
-    | '/activity'
-    | '/analytics'
     | '/connections'
     | '/cookies'
     | '/credits'
     | '/docs'
-    | '/explorer'
     | '/feedback'
-    | '/leaderboard'
-    | '/overview'
     | '/publish'
-    | '/settings'
     | '/updates'
     | '/admin/access'
     | '/admin/feedback'
@@ -1401,63 +646,21 @@ export interface FileRouteTypes {
     | '/admin/stats'
     | '/admin/templates'
     | '/api/access'
-    | '/api/account'
-    | '/api/agent'
-    | '/api/ai'
-    | '/api/apps-deploy'
     | '/api/billing'
-    | '/api/build'
     | '/api/connectors'
     | '/api/credits'
     | '/api/feedback'
     | '/api/github'
     | '/api/health'
-    | '/api/label-relay'
-    | '/api/listings'
     | '/api/metrics'
     | '/api/model'
     | '/api/plan'
     | '/api/projects'
-    | '/api/publish'
-    | '/api/repo-agent'
     | '/api/sites'
-    | '/api/sponsor-topup'
     | '/api/templates'
     | '/api/version'
     | '/api/workspace'
-    | '/dev/$address'
-    | '/docs/ai'
-    | '/docs/apps'
     | '/docs/coding-agent'
-    | '/docs/console'
-    | '/docs/dashboard'
-    | '/docs/editor'
-    | '/docs/explorer'
-    | '/docs/faq'
-    | '/docs/labels'
-    | '/docs/launchkit'
-    | '/docs/marketplace'
-    | '/docs/networks'
-    | '/docs/qie-id'
-    | '/docs/quickstart'
-    | '/docs/registries'
-    | '/docs/routebook'
-    | '/docs/selling'
-    | '/docs/verification'
-    | '/docs/wallets'
-    | '/explorer/$network'
-    | '/launchkit/ai'
-    | '/launchkit/app-builder'
-    | '/launchkit/coding-agent'
-    | '/launchkit/deploy'
-    | '/launchkit/editor'
-    | '/launchkit/marketplace'
-    | '/launchkit/projects'
-    | '/routebook/$txHash'
-    | '/routebook/labels'
-    | '/docs/'
-    | '/explorer/'
-    | '/routebook/'
     | '/api/access/session'
     | '/api/admin/access'
     | '/api/admin/feedback'
@@ -1480,46 +683,20 @@ export interface FileRouteTypes {
     | '/docs/cli/sessions'
     | '/docs/cli/troubleshooting'
     | '/docs/cli/workspace'
-    | '/explorer/$network/blocks'
-    | '/explorer/$network/stats'
-    | '/explorer/$network/tokens'
-    | '/explorer/$network/txns'
-    | '/explorer/$network/verify'
-    | '/launchkit/apps/$id'
-    | '/launchkit/marketplace/$listingId'
-    | '/launchkit/marketplace/creator'
-    | '/launchkit/marketplace/library'
-    | '/launchkit/marketplace/sell'
-    | '/launchkit/templates/$id'
-    | '/launchkit/templates/submit'
     | '/stats/shared/$token'
     | '/docs/cli/'
-    | '/explorer/$network/'
-    | '/launchkit/apps/'
-    | '/launchkit/marketplace/'
-    | '/launchkit/templates/'
     | '/api/oauth/$provider/callback'
-    | '/explorer/$network/address/$hash'
-    | '/explorer/$network/block/$height'
-    | '/explorer/$network/token/$hash'
-    | '/explorer/$network/tx/$hash'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AccountRoute: typeof AccountRoute
-  ActivityRoute: typeof ActivityRoute
-  AnalyticsRoute: typeof AnalyticsRoute
   ConnectionsRoute: typeof ConnectionsRoute
   CookiesRoute: typeof CookiesRoute
   CreditsRoute: typeof CreditsRoute
   DocsRoute: typeof DocsRouteWithChildren
-  ExplorerRoute: typeof ExplorerRouteWithChildren
   FeedbackRoute: typeof FeedbackRoute
-  LeaderboardRoute: typeof LeaderboardRoute
-  OverviewRoute: typeof OverviewRoute
   PublishRoute: typeof PublishRoute
-  SettingsRoute: typeof SettingsRoute
   UpdatesRoute: typeof UpdatesRoute
   AdminAccessRoute: typeof AdminAccessRoute
   AdminFeedbackRoute: typeof AdminFeedbackRoute
@@ -1527,41 +704,20 @@ export interface RootRouteChildren {
   AdminStatsRoute: typeof AdminStatsRoute
   AdminTemplatesRoute: typeof AdminTemplatesRoute
   ApiAccessRoute: typeof ApiAccessRouteWithChildren
-  ApiAccountRoute: typeof ApiAccountRoute
-  ApiAgentRoute: typeof ApiAgentRoute
-  ApiAiRoute: typeof ApiAiRoute
-  ApiAppsDeployRoute: typeof ApiAppsDeployRoute
   ApiBillingRoute: typeof ApiBillingRoute
-  ApiBuildRoute: typeof ApiBuildRoute
   ApiConnectorsRoute: typeof ApiConnectorsRoute
   ApiCreditsRoute: typeof ApiCreditsRoute
   ApiFeedbackRoute: typeof ApiFeedbackRoute
   ApiGithubRoute: typeof ApiGithubRouteWithChildren
   ApiHealthRoute: typeof ApiHealthRoute
-  ApiLabelRelayRoute: typeof ApiLabelRelayRoute
-  ApiListingsRoute: typeof ApiListingsRoute
   ApiMetricsRoute: typeof ApiMetricsRoute
   ApiModelRoute: typeof ApiModelRouteWithChildren
   ApiPlanRoute: typeof ApiPlanRoute
   ApiProjectsRoute: typeof ApiProjectsRoute
-  ApiPublishRoute: typeof ApiPublishRoute
-  ApiRepoAgentRoute: typeof ApiRepoAgentRoute
   ApiSitesRoute: typeof ApiSitesRoute
-  ApiSponsorTopupRoute: typeof ApiSponsorTopupRoute
   ApiTemplatesRoute: typeof ApiTemplatesRoute
   ApiVersionRoute: typeof ApiVersionRoute
   ApiWorkspaceRoute: typeof ApiWorkspaceRoute
-  DevAddressRoute: typeof DevAddressRoute
-  LaunchkitAiRoute: typeof LaunchkitAiRoute
-  LaunchkitAppBuilderRoute: typeof LaunchkitAppBuilderRoute
-  LaunchkitCodingAgentRoute: typeof LaunchkitCodingAgentRoute
-  LaunchkitDeployRoute: typeof LaunchkitDeployRoute
-  LaunchkitEditorRoute: typeof LaunchkitEditorRoute
-  LaunchkitMarketplaceRoute: typeof LaunchkitMarketplaceRouteWithChildren
-  LaunchkitProjectsRoute: typeof LaunchkitProjectsRoute
-  RoutebookTxHashRoute: typeof RoutebookTxHashRoute
-  RoutebookLabelsRoute: typeof RoutebookLabelsRoute
-  RoutebookIndexRoute: typeof RoutebookIndexRoute
   ApiAdminAccessRoute: typeof ApiAdminAccessRoute
   ApiAdminFeedbackRoute: typeof ApiAdminFeedbackRoute
   ApiAdminLimitsRoute: typeof ApiAdminLimitsRoute
@@ -1572,12 +728,7 @@ export interface RootRouteChildren {
   ApiPaymentsPaystackRoute: typeof ApiPaymentsPaystackRoute
   ApiPaymentsStripeRoute: typeof ApiPaymentsStripeRoute
   ApiStatsSharedRoute: typeof ApiStatsSharedRoute
-  LaunchkitAppsIdRoute: typeof LaunchkitAppsIdRoute
-  LaunchkitTemplatesIdRoute: typeof LaunchkitTemplatesIdRoute
-  LaunchkitTemplatesSubmitRoute: typeof LaunchkitTemplatesSubmitRoute
   StatsSharedTokenRoute: typeof StatsSharedTokenRoute
-  LaunchkitAppsIndexRoute: typeof LaunchkitAppsIndexRoute
-  LaunchkitTemplatesIndexRoute: typeof LaunchkitTemplatesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1594,20 +745,6 @@ declare module '@tanstack/react-router' {
       path: '/account'
       fullPath: '/account'
       preLoaderRoute: typeof AccountRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/activity': {
-      id: '/activity'
-      path: '/activity'
-      fullPath: '/activity'
-      preLoaderRoute: typeof ActivityRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/analytics': {
-      id: '/analytics'
-      path: '/analytics'
-      fullPath: '/analytics'
-      preLoaderRoute: typeof AnalyticsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/connections': {
@@ -1638,13 +775,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/explorer': {
-      id: '/explorer'
-      path: '/explorer'
-      fullPath: '/explorer'
-      preLoaderRoute: typeof ExplorerRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/feedback': {
       id: '/feedback'
       path: '/feedback'
@@ -1652,32 +782,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FeedbackRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/leaderboard': {
-      id: '/leaderboard'
-      path: '/leaderboard'
-      fullPath: '/leaderboard'
-      preLoaderRoute: typeof LeaderboardRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/overview': {
-      id: '/overview'
-      path: '/overview'
-      fullPath: '/overview'
-      preLoaderRoute: typeof OverviewRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/publish': {
       id: '/publish'
       path: '/publish'
       fullPath: '/publish'
       preLoaderRoute: typeof PublishRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/settings': {
-      id: '/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/updates': {
@@ -1729,46 +838,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAccessRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/account': {
-      id: '/api/account'
-      path: '/api/account'
-      fullPath: '/api/account'
-      preLoaderRoute: typeof ApiAccountRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/agent': {
-      id: '/api/agent'
-      path: '/api/agent'
-      fullPath: '/api/agent'
-      preLoaderRoute: typeof ApiAgentRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/ai': {
-      id: '/api/ai'
-      path: '/api/ai'
-      fullPath: '/api/ai'
-      preLoaderRoute: typeof ApiAiRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/apps-deploy': {
-      id: '/api/apps-deploy'
-      path: '/api/apps-deploy'
-      fullPath: '/api/apps-deploy'
-      preLoaderRoute: typeof ApiAppsDeployRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/billing': {
       id: '/api/billing'
       path: '/api/billing'
       fullPath: '/api/billing'
       preLoaderRoute: typeof ApiBillingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/build': {
-      id: '/api/build'
-      path: '/api/build'
-      fullPath: '/api/build'
-      preLoaderRoute: typeof ApiBuildRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/connectors': {
@@ -1806,20 +880,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiHealthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/label-relay': {
-      id: '/api/label-relay'
-      path: '/api/label-relay'
-      fullPath: '/api/label-relay'
-      preLoaderRoute: typeof ApiLabelRelayRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/listings': {
-      id: '/api/listings'
-      path: '/api/listings'
-      fullPath: '/api/listings'
-      preLoaderRoute: typeof ApiListingsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/metrics': {
       id: '/api/metrics'
       path: '/api/metrics'
@@ -1848,32 +908,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/publish': {
-      id: '/api/publish'
-      path: '/api/publish'
-      fullPath: '/api/publish'
-      preLoaderRoute: typeof ApiPublishRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/repo-agent': {
-      id: '/api/repo-agent'
-      path: '/api/repo-agent'
-      fullPath: '/api/repo-agent'
-      preLoaderRoute: typeof ApiRepoAgentRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/sites': {
       id: '/api/sites'
       path: '/api/sites'
       fullPath: '/api/sites'
       preLoaderRoute: typeof ApiSitesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/sponsor-topup': {
-      id: '/api/sponsor-topup'
-      path: '/api/sponsor-topup'
-      fullPath: '/api/sponsor-topup'
-      preLoaderRoute: typeof ApiSponsorTopupRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/templates': {
@@ -1897,236 +936,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiWorkspaceRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/dev/$address': {
-      id: '/dev/$address'
-      path: '/dev/$address'
-      fullPath: '/dev/$address'
-      preLoaderRoute: typeof DevAddressRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/docs/': {
-      id: '/docs/'
-      path: '/'
-      fullPath: '/docs/'
-      preLoaderRoute: typeof DocsIndexRouteImport
-      parentRoute: typeof DocsRoute
-    }
-    '/docs/ai': {
-      id: '/docs/ai'
-      path: '/ai'
-      fullPath: '/docs/ai'
-      preLoaderRoute: typeof DocsAiRouteImport
-      parentRoute: typeof DocsRoute
-    }
-    '/docs/apps': {
-      id: '/docs/apps'
-      path: '/apps'
-      fullPath: '/docs/apps'
-      preLoaderRoute: typeof DocsAppsRouteImport
-      parentRoute: typeof DocsRoute
-    }
     '/docs/coding-agent': {
       id: '/docs/coding-agent'
       path: '/coding-agent'
       fullPath: '/docs/coding-agent'
       preLoaderRoute: typeof DocsCodingAgentRouteImport
       parentRoute: typeof DocsRoute
-    }
-    '/docs/console': {
-      id: '/docs/console'
-      path: '/console'
-      fullPath: '/docs/console'
-      preLoaderRoute: typeof DocsConsoleRouteImport
-      parentRoute: typeof DocsRoute
-    }
-    '/docs/dashboard': {
-      id: '/docs/dashboard'
-      path: '/dashboard'
-      fullPath: '/docs/dashboard'
-      preLoaderRoute: typeof DocsDashboardRouteImport
-      parentRoute: typeof DocsRoute
-    }
-    '/docs/editor': {
-      id: '/docs/editor'
-      path: '/editor'
-      fullPath: '/docs/editor'
-      preLoaderRoute: typeof DocsEditorRouteImport
-      parentRoute: typeof DocsRoute
-    }
-    '/docs/explorer': {
-      id: '/docs/explorer'
-      path: '/explorer'
-      fullPath: '/docs/explorer'
-      preLoaderRoute: typeof DocsExplorerRouteImport
-      parentRoute: typeof DocsRoute
-    }
-    '/docs/faq': {
-      id: '/docs/faq'
-      path: '/faq'
-      fullPath: '/docs/faq'
-      preLoaderRoute: typeof DocsFaqRouteImport
-      parentRoute: typeof DocsRoute
-    }
-    '/docs/labels': {
-      id: '/docs/labels'
-      path: '/labels'
-      fullPath: '/docs/labels'
-      preLoaderRoute: typeof DocsLabelsRouteImport
-      parentRoute: typeof DocsRoute
-    }
-    '/docs/launchkit': {
-      id: '/docs/launchkit'
-      path: '/launchkit'
-      fullPath: '/docs/launchkit'
-      preLoaderRoute: typeof DocsLaunchkitRouteImport
-      parentRoute: typeof DocsRoute
-    }
-    '/docs/marketplace': {
-      id: '/docs/marketplace'
-      path: '/marketplace'
-      fullPath: '/docs/marketplace'
-      preLoaderRoute: typeof DocsMarketplaceRouteImport
-      parentRoute: typeof DocsRoute
-    }
-    '/docs/networks': {
-      id: '/docs/networks'
-      path: '/networks'
-      fullPath: '/docs/networks'
-      preLoaderRoute: typeof DocsNetworksRouteImport
-      parentRoute: typeof DocsRoute
-    }
-    '/docs/qie-id': {
-      id: '/docs/qie-id'
-      path: '/qie-id'
-      fullPath: '/docs/qie-id'
-      preLoaderRoute: typeof DocsQieIdRouteImport
-      parentRoute: typeof DocsRoute
-    }
-    '/docs/quickstart': {
-      id: '/docs/quickstart'
-      path: '/quickstart'
-      fullPath: '/docs/quickstart'
-      preLoaderRoute: typeof DocsQuickstartRouteImport
-      parentRoute: typeof DocsRoute
-    }
-    '/docs/registries': {
-      id: '/docs/registries'
-      path: '/registries'
-      fullPath: '/docs/registries'
-      preLoaderRoute: typeof DocsRegistriesRouteImport
-      parentRoute: typeof DocsRoute
-    }
-    '/docs/routebook': {
-      id: '/docs/routebook'
-      path: '/routebook'
-      fullPath: '/docs/routebook'
-      preLoaderRoute: typeof DocsRoutebookRouteImport
-      parentRoute: typeof DocsRoute
-    }
-    '/docs/selling': {
-      id: '/docs/selling'
-      path: '/selling'
-      fullPath: '/docs/selling'
-      preLoaderRoute: typeof DocsSellingRouteImport
-      parentRoute: typeof DocsRoute
-    }
-    '/docs/verification': {
-      id: '/docs/verification'
-      path: '/verification'
-      fullPath: '/docs/verification'
-      preLoaderRoute: typeof DocsVerificationRouteImport
-      parentRoute: typeof DocsRoute
-    }
-    '/docs/wallets': {
-      id: '/docs/wallets'
-      path: '/wallets'
-      fullPath: '/docs/wallets'
-      preLoaderRoute: typeof DocsWalletsRouteImport
-      parentRoute: typeof DocsRoute
-    }
-    '/explorer/': {
-      id: '/explorer/'
-      path: '/'
-      fullPath: '/explorer/'
-      preLoaderRoute: typeof ExplorerIndexRouteImport
-      parentRoute: typeof ExplorerRoute
-    }
-    '/explorer/$network': {
-      id: '/explorer/$network'
-      path: '/$network'
-      fullPath: '/explorer/$network'
-      preLoaderRoute: typeof ExplorerNetworkRouteImport
-      parentRoute: typeof ExplorerRoute
-    }
-    '/launchkit/ai': {
-      id: '/launchkit/ai'
-      path: '/launchkit/ai'
-      fullPath: '/launchkit/ai'
-      preLoaderRoute: typeof LaunchkitAiRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/launchkit/app-builder': {
-      id: '/launchkit/app-builder'
-      path: '/launchkit/app-builder'
-      fullPath: '/launchkit/app-builder'
-      preLoaderRoute: typeof LaunchkitAppBuilderRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/launchkit/coding-agent': {
-      id: '/launchkit/coding-agent'
-      path: '/launchkit/coding-agent'
-      fullPath: '/launchkit/coding-agent'
-      preLoaderRoute: typeof LaunchkitCodingAgentRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/launchkit/deploy': {
-      id: '/launchkit/deploy'
-      path: '/launchkit/deploy'
-      fullPath: '/launchkit/deploy'
-      preLoaderRoute: typeof LaunchkitDeployRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/launchkit/editor': {
-      id: '/launchkit/editor'
-      path: '/launchkit/editor'
-      fullPath: '/launchkit/editor'
-      preLoaderRoute: typeof LaunchkitEditorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/launchkit/marketplace': {
-      id: '/launchkit/marketplace'
-      path: '/launchkit/marketplace'
-      fullPath: '/launchkit/marketplace'
-      preLoaderRoute: typeof LaunchkitMarketplaceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/launchkit/projects': {
-      id: '/launchkit/projects'
-      path: '/launchkit/projects'
-      fullPath: '/launchkit/projects'
-      preLoaderRoute: typeof LaunchkitProjectsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/routebook/': {
-      id: '/routebook/'
-      path: '/routebook'
-      fullPath: '/routebook/'
-      preLoaderRoute: typeof RoutebookIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/routebook/$txHash': {
-      id: '/routebook/$txHash'
-      path: '/routebook/$txHash'
-      fullPath: '/routebook/$txHash'
-      preLoaderRoute: typeof RoutebookTxHashRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/routebook/labels': {
-      id: '/routebook/labels'
-      path: '/routebook/labels'
-      fullPath: '/routebook/labels'
-      preLoaderRoute: typeof RoutebookLabelsRouteImport
-      parentRoute: typeof rootRouteImport
     }
     '/api/access/session': {
       id: '/api/access/session'
@@ -2289,118 +1104,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsCliWorkspaceRouteImport
       parentRoute: typeof DocsRoute
     }
-    '/explorer/$network/': {
-      id: '/explorer/$network/'
-      path: '/'
-      fullPath: '/explorer/$network/'
-      preLoaderRoute: typeof ExplorerNetworkIndexRouteImport
-      parentRoute: typeof ExplorerNetworkRoute
-    }
-    '/explorer/$network/blocks': {
-      id: '/explorer/$network/blocks'
-      path: '/blocks'
-      fullPath: '/explorer/$network/blocks'
-      preLoaderRoute: typeof ExplorerNetworkBlocksRouteImport
-      parentRoute: typeof ExplorerNetworkRoute
-    }
-    '/explorer/$network/stats': {
-      id: '/explorer/$network/stats'
-      path: '/stats'
-      fullPath: '/explorer/$network/stats'
-      preLoaderRoute: typeof ExplorerNetworkStatsRouteImport
-      parentRoute: typeof ExplorerNetworkRoute
-    }
-    '/explorer/$network/tokens': {
-      id: '/explorer/$network/tokens'
-      path: '/tokens'
-      fullPath: '/explorer/$network/tokens'
-      preLoaderRoute: typeof ExplorerNetworkTokensRouteImport
-      parentRoute: typeof ExplorerNetworkRoute
-    }
-    '/explorer/$network/txns': {
-      id: '/explorer/$network/txns'
-      path: '/txns'
-      fullPath: '/explorer/$network/txns'
-      preLoaderRoute: typeof ExplorerNetworkTxnsRouteImport
-      parentRoute: typeof ExplorerNetworkRoute
-    }
-    '/explorer/$network/verify': {
-      id: '/explorer/$network/verify'
-      path: '/verify'
-      fullPath: '/explorer/$network/verify'
-      preLoaderRoute: typeof ExplorerNetworkVerifyRouteImport
-      parentRoute: typeof ExplorerNetworkRoute
-    }
-    '/launchkit/apps/': {
-      id: '/launchkit/apps/'
-      path: '/launchkit/apps'
-      fullPath: '/launchkit/apps/'
-      preLoaderRoute: typeof LaunchkitAppsIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/launchkit/apps/$id': {
-      id: '/launchkit/apps/$id'
-      path: '/launchkit/apps/$id'
-      fullPath: '/launchkit/apps/$id'
-      preLoaderRoute: typeof LaunchkitAppsIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/launchkit/marketplace/': {
-      id: '/launchkit/marketplace/'
-      path: '/'
-      fullPath: '/launchkit/marketplace/'
-      preLoaderRoute: typeof LaunchkitMarketplaceIndexRouteImport
-      parentRoute: typeof LaunchkitMarketplaceRoute
-    }
-    '/launchkit/marketplace/$listingId': {
-      id: '/launchkit/marketplace/$listingId'
-      path: '/$listingId'
-      fullPath: '/launchkit/marketplace/$listingId'
-      preLoaderRoute: typeof LaunchkitMarketplaceListingIdRouteImport
-      parentRoute: typeof LaunchkitMarketplaceRoute
-    }
-    '/launchkit/marketplace/creator': {
-      id: '/launchkit/marketplace/creator'
-      path: '/creator'
-      fullPath: '/launchkit/marketplace/creator'
-      preLoaderRoute: typeof LaunchkitMarketplaceCreatorRouteImport
-      parentRoute: typeof LaunchkitMarketplaceRoute
-    }
-    '/launchkit/marketplace/library': {
-      id: '/launchkit/marketplace/library'
-      path: '/library'
-      fullPath: '/launchkit/marketplace/library'
-      preLoaderRoute: typeof LaunchkitMarketplaceLibraryRouteImport
-      parentRoute: typeof LaunchkitMarketplaceRoute
-    }
-    '/launchkit/marketplace/sell': {
-      id: '/launchkit/marketplace/sell'
-      path: '/sell'
-      fullPath: '/launchkit/marketplace/sell'
-      preLoaderRoute: typeof LaunchkitMarketplaceSellRouteImport
-      parentRoute: typeof LaunchkitMarketplaceRoute
-    }
-    '/launchkit/templates/': {
-      id: '/launchkit/templates/'
-      path: '/launchkit/templates'
-      fullPath: '/launchkit/templates/'
-      preLoaderRoute: typeof LaunchkitTemplatesIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/launchkit/templates/$id': {
-      id: '/launchkit/templates/$id'
-      path: '/launchkit/templates/$id'
-      fullPath: '/launchkit/templates/$id'
-      preLoaderRoute: typeof LaunchkitTemplatesIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/launchkit/templates/submit': {
-      id: '/launchkit/templates/submit'
-      path: '/launchkit/templates/submit'
-      fullPath: '/launchkit/templates/submit'
-      preLoaderRoute: typeof LaunchkitTemplatesSubmitRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/stats/shared/$token': {
       id: '/stats/shared/$token'
       path: '/stats/shared/$token'
@@ -2415,58 +1118,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiOauthProviderCallbackRouteImport
       parentRoute: typeof ApiOauthProviderRoute
     }
-    '/explorer/$network/address/$hash': {
-      id: '/explorer/$network/address/$hash'
-      path: '/address/$hash'
-      fullPath: '/explorer/$network/address/$hash'
-      preLoaderRoute: typeof ExplorerNetworkAddressHashRouteImport
-      parentRoute: typeof ExplorerNetworkRoute
-    }
-    '/explorer/$network/block/$height': {
-      id: '/explorer/$network/block/$height'
-      path: '/block/$height'
-      fullPath: '/explorer/$network/block/$height'
-      preLoaderRoute: typeof ExplorerNetworkBlockHeightRouteImport
-      parentRoute: typeof ExplorerNetworkRoute
-    }
-    '/explorer/$network/token/$hash': {
-      id: '/explorer/$network/token/$hash'
-      path: '/token/$hash'
-      fullPath: '/explorer/$network/token/$hash'
-      preLoaderRoute: typeof ExplorerNetworkTokenHashRouteImport
-      parentRoute: typeof ExplorerNetworkRoute
-    }
-    '/explorer/$network/tx/$hash': {
-      id: '/explorer/$network/tx/$hash'
-      path: '/tx/$hash'
-      fullPath: '/explorer/$network/tx/$hash'
-      preLoaderRoute: typeof ExplorerNetworkTxHashRouteImport
-      parentRoute: typeof ExplorerNetworkRoute
-    }
   }
 }
 
 interface DocsRouteChildren {
-  DocsAiRoute: typeof DocsAiRoute
-  DocsAppsRoute: typeof DocsAppsRoute
   DocsCodingAgentRoute: typeof DocsCodingAgentRoute
-  DocsConsoleRoute: typeof DocsConsoleRoute
-  DocsDashboardRoute: typeof DocsDashboardRoute
-  DocsEditorRoute: typeof DocsEditorRoute
-  DocsExplorerRoute: typeof DocsExplorerRoute
-  DocsFaqRoute: typeof DocsFaqRoute
-  DocsLabelsRoute: typeof DocsLabelsRoute
-  DocsLaunchkitRoute: typeof DocsLaunchkitRoute
-  DocsMarketplaceRoute: typeof DocsMarketplaceRoute
-  DocsNetworksRoute: typeof DocsNetworksRoute
-  DocsQieIdRoute: typeof DocsQieIdRoute
-  DocsQuickstartRoute: typeof DocsQuickstartRoute
-  DocsRegistriesRoute: typeof DocsRegistriesRoute
-  DocsRoutebookRoute: typeof DocsRoutebookRoute
-  DocsSellingRoute: typeof DocsSellingRoute
-  DocsVerificationRoute: typeof DocsVerificationRoute
-  DocsWalletsRoute: typeof DocsWalletsRoute
-  DocsIndexRoute: typeof DocsIndexRoute
   DocsCliInstallRoute: typeof DocsCliInstallRoute
   DocsCliModelsRoute: typeof DocsCliModelsRoute
   DocsCliPermissionsRoute: typeof DocsCliPermissionsRoute
@@ -2478,26 +1134,7 @@ interface DocsRouteChildren {
 }
 
 const DocsRouteChildren: DocsRouteChildren = {
-  DocsAiRoute: DocsAiRoute,
-  DocsAppsRoute: DocsAppsRoute,
   DocsCodingAgentRoute: DocsCodingAgentRoute,
-  DocsConsoleRoute: DocsConsoleRoute,
-  DocsDashboardRoute: DocsDashboardRoute,
-  DocsEditorRoute: DocsEditorRoute,
-  DocsExplorerRoute: DocsExplorerRoute,
-  DocsFaqRoute: DocsFaqRoute,
-  DocsLabelsRoute: DocsLabelsRoute,
-  DocsLaunchkitRoute: DocsLaunchkitRoute,
-  DocsMarketplaceRoute: DocsMarketplaceRoute,
-  DocsNetworksRoute: DocsNetworksRoute,
-  DocsQieIdRoute: DocsQieIdRoute,
-  DocsQuickstartRoute: DocsQuickstartRoute,
-  DocsRegistriesRoute: DocsRegistriesRoute,
-  DocsRoutebookRoute: DocsRoutebookRoute,
-  DocsSellingRoute: DocsSellingRoute,
-  DocsVerificationRoute: DocsVerificationRoute,
-  DocsWalletsRoute: DocsWalletsRoute,
-  DocsIndexRoute: DocsIndexRoute,
   DocsCliInstallRoute: DocsCliInstallRoute,
   DocsCliModelsRoute: DocsCliModelsRoute,
   DocsCliPermissionsRoute: DocsCliPermissionsRoute,
@@ -2509,50 +1146,6 @@ const DocsRouteChildren: DocsRouteChildren = {
 }
 
 const DocsRouteWithChildren = DocsRoute._addFileChildren(DocsRouteChildren)
-
-interface ExplorerNetworkRouteChildren {
-  ExplorerNetworkBlocksRoute: typeof ExplorerNetworkBlocksRoute
-  ExplorerNetworkStatsRoute: typeof ExplorerNetworkStatsRoute
-  ExplorerNetworkTokensRoute: typeof ExplorerNetworkTokensRoute
-  ExplorerNetworkTxnsRoute: typeof ExplorerNetworkTxnsRoute
-  ExplorerNetworkVerifyRoute: typeof ExplorerNetworkVerifyRoute
-  ExplorerNetworkIndexRoute: typeof ExplorerNetworkIndexRoute
-  ExplorerNetworkAddressHashRoute: typeof ExplorerNetworkAddressHashRoute
-  ExplorerNetworkBlockHeightRoute: typeof ExplorerNetworkBlockHeightRoute
-  ExplorerNetworkTokenHashRoute: typeof ExplorerNetworkTokenHashRoute
-  ExplorerNetworkTxHashRoute: typeof ExplorerNetworkTxHashRoute
-}
-
-const ExplorerNetworkRouteChildren: ExplorerNetworkRouteChildren = {
-  ExplorerNetworkBlocksRoute: ExplorerNetworkBlocksRoute,
-  ExplorerNetworkStatsRoute: ExplorerNetworkStatsRoute,
-  ExplorerNetworkTokensRoute: ExplorerNetworkTokensRoute,
-  ExplorerNetworkTxnsRoute: ExplorerNetworkTxnsRoute,
-  ExplorerNetworkVerifyRoute: ExplorerNetworkVerifyRoute,
-  ExplorerNetworkIndexRoute: ExplorerNetworkIndexRoute,
-  ExplorerNetworkAddressHashRoute: ExplorerNetworkAddressHashRoute,
-  ExplorerNetworkBlockHeightRoute: ExplorerNetworkBlockHeightRoute,
-  ExplorerNetworkTokenHashRoute: ExplorerNetworkTokenHashRoute,
-  ExplorerNetworkTxHashRoute: ExplorerNetworkTxHashRoute,
-}
-
-const ExplorerNetworkRouteWithChildren = ExplorerNetworkRoute._addFileChildren(
-  ExplorerNetworkRouteChildren,
-)
-
-interface ExplorerRouteChildren {
-  ExplorerNetworkRoute: typeof ExplorerNetworkRouteWithChildren
-  ExplorerIndexRoute: typeof ExplorerIndexRoute
-}
-
-const ExplorerRouteChildren: ExplorerRouteChildren = {
-  ExplorerNetworkRoute: ExplorerNetworkRouteWithChildren,
-  ExplorerIndexRoute: ExplorerIndexRoute,
-}
-
-const ExplorerRouteWithChildren = ExplorerRoute._addFileChildren(
-  ExplorerRouteChildren,
-)
 
 interface ApiAccessRouteChildren {
   ApiAccessSessionRoute: typeof ApiAccessSessionRoute
@@ -2594,25 +1187,6 @@ const ApiModelRouteWithChildren = ApiModelRoute._addFileChildren(
   ApiModelRouteChildren,
 )
 
-interface LaunchkitMarketplaceRouteChildren {
-  LaunchkitMarketplaceListingIdRoute: typeof LaunchkitMarketplaceListingIdRoute
-  LaunchkitMarketplaceCreatorRoute: typeof LaunchkitMarketplaceCreatorRoute
-  LaunchkitMarketplaceLibraryRoute: typeof LaunchkitMarketplaceLibraryRoute
-  LaunchkitMarketplaceSellRoute: typeof LaunchkitMarketplaceSellRoute
-  LaunchkitMarketplaceIndexRoute: typeof LaunchkitMarketplaceIndexRoute
-}
-
-const LaunchkitMarketplaceRouteChildren: LaunchkitMarketplaceRouteChildren = {
-  LaunchkitMarketplaceListingIdRoute: LaunchkitMarketplaceListingIdRoute,
-  LaunchkitMarketplaceCreatorRoute: LaunchkitMarketplaceCreatorRoute,
-  LaunchkitMarketplaceLibraryRoute: LaunchkitMarketplaceLibraryRoute,
-  LaunchkitMarketplaceSellRoute: LaunchkitMarketplaceSellRoute,
-  LaunchkitMarketplaceIndexRoute: LaunchkitMarketplaceIndexRoute,
-}
-
-const LaunchkitMarketplaceRouteWithChildren =
-  LaunchkitMarketplaceRoute._addFileChildren(LaunchkitMarketplaceRouteChildren)
-
 interface ApiOauthProviderRouteChildren {
   ApiOauthProviderCallbackRoute: typeof ApiOauthProviderCallbackRoute
 }
@@ -2627,18 +1201,12 @@ const ApiOauthProviderRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AccountRoute: AccountRoute,
-  ActivityRoute: ActivityRoute,
-  AnalyticsRoute: AnalyticsRoute,
   ConnectionsRoute: ConnectionsRoute,
   CookiesRoute: CookiesRoute,
   CreditsRoute: CreditsRoute,
   DocsRoute: DocsRouteWithChildren,
-  ExplorerRoute: ExplorerRouteWithChildren,
   FeedbackRoute: FeedbackRoute,
-  LeaderboardRoute: LeaderboardRoute,
-  OverviewRoute: OverviewRoute,
   PublishRoute: PublishRoute,
-  SettingsRoute: SettingsRoute,
   UpdatesRoute: UpdatesRoute,
   AdminAccessRoute: AdminAccessRoute,
   AdminFeedbackRoute: AdminFeedbackRoute,
@@ -2646,41 +1214,20 @@ const rootRouteChildren: RootRouteChildren = {
   AdminStatsRoute: AdminStatsRoute,
   AdminTemplatesRoute: AdminTemplatesRoute,
   ApiAccessRoute: ApiAccessRouteWithChildren,
-  ApiAccountRoute: ApiAccountRoute,
-  ApiAgentRoute: ApiAgentRoute,
-  ApiAiRoute: ApiAiRoute,
-  ApiAppsDeployRoute: ApiAppsDeployRoute,
   ApiBillingRoute: ApiBillingRoute,
-  ApiBuildRoute: ApiBuildRoute,
   ApiConnectorsRoute: ApiConnectorsRoute,
   ApiCreditsRoute: ApiCreditsRoute,
   ApiFeedbackRoute: ApiFeedbackRoute,
   ApiGithubRoute: ApiGithubRouteWithChildren,
   ApiHealthRoute: ApiHealthRoute,
-  ApiLabelRelayRoute: ApiLabelRelayRoute,
-  ApiListingsRoute: ApiListingsRoute,
   ApiMetricsRoute: ApiMetricsRoute,
   ApiModelRoute: ApiModelRouteWithChildren,
   ApiPlanRoute: ApiPlanRoute,
   ApiProjectsRoute: ApiProjectsRoute,
-  ApiPublishRoute: ApiPublishRoute,
-  ApiRepoAgentRoute: ApiRepoAgentRoute,
   ApiSitesRoute: ApiSitesRoute,
-  ApiSponsorTopupRoute: ApiSponsorTopupRoute,
   ApiTemplatesRoute: ApiTemplatesRoute,
   ApiVersionRoute: ApiVersionRoute,
   ApiWorkspaceRoute: ApiWorkspaceRoute,
-  DevAddressRoute: DevAddressRoute,
-  LaunchkitAiRoute: LaunchkitAiRoute,
-  LaunchkitAppBuilderRoute: LaunchkitAppBuilderRoute,
-  LaunchkitCodingAgentRoute: LaunchkitCodingAgentRoute,
-  LaunchkitDeployRoute: LaunchkitDeployRoute,
-  LaunchkitEditorRoute: LaunchkitEditorRoute,
-  LaunchkitMarketplaceRoute: LaunchkitMarketplaceRouteWithChildren,
-  LaunchkitProjectsRoute: LaunchkitProjectsRoute,
-  RoutebookTxHashRoute: RoutebookTxHashRoute,
-  RoutebookLabelsRoute: RoutebookLabelsRoute,
-  RoutebookIndexRoute: RoutebookIndexRoute,
   ApiAdminAccessRoute: ApiAdminAccessRoute,
   ApiAdminFeedbackRoute: ApiAdminFeedbackRoute,
   ApiAdminLimitsRoute: ApiAdminLimitsRoute,
@@ -2691,12 +1238,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPaymentsPaystackRoute: ApiPaymentsPaystackRoute,
   ApiPaymentsStripeRoute: ApiPaymentsStripeRoute,
   ApiStatsSharedRoute: ApiStatsSharedRoute,
-  LaunchkitAppsIdRoute: LaunchkitAppsIdRoute,
-  LaunchkitTemplatesIdRoute: LaunchkitTemplatesIdRoute,
-  LaunchkitTemplatesSubmitRoute: LaunchkitTemplatesSubmitRoute,
   StatsSharedTokenRoute: StatsSharedTokenRoute,
-  LaunchkitAppsIndexRoute: LaunchkitAppsIndexRoute,
-  LaunchkitTemplatesIndexRoute: LaunchkitTemplatesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

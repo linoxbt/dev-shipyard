@@ -24,11 +24,6 @@ export default tseslint.config(
       // nobody wrote.
       "dist-cli",
       "packages/cli/devstation.js",
-      // Marketplace listings' own files: the software buyers get, written for
-      // its own stack. The paid ones are hashed on chain, so they must not be
-      // rewritten either.
-      "src/lib/data/marketplace/official/*/files",
-      "marketplace-content",
       // Bundled agent server, built before vite build.
       "src/lib/orchestrator/agent-server.gen.mjs",
     ],

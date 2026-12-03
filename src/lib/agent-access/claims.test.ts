@@ -13,7 +13,6 @@ import {
   withClaim,
   withOwner,
 } from "./claims.server";
-import { accessMessage, issuedAtProblem } from "./request-auth";
 
 // The gate that replaced "knowing an id is the whole authorisation".
 //
@@ -117,32 +116,6 @@ describe("what the cookie carries", () => {
     expect(readCookie("a=1; devstation_jobs=xyz; b=2", CLAIM_COOKIE)).toBe("xyz");
     expect(readCookie("a=1", CLAIM_COOKIE)).toBeUndefined();
     expect(readCookie(null, CLAIM_COOKIE)).toBeUndefined();
-  });
-});
-
-describe("the message a wallet signs", () => {
-  it("names the wallet, the domain and the nonce, and says it authorises no transfer", () => {
-    const message = accessMessage({
-      domain: "devstation.online",
-      uri: "https://devstation.online",
-      address: OWNER,
-      chainId: 1990,
-      nonce: "n".repeat(32),
-      issuedAt: 1_700_000_000_000,
-    });
-    expect(message.startsWith("devstation.online wants you to sign in")).toBe(true);
-    expect(message).toContain(OWNER.toLowerCase());
-    expect(message).toContain(`Nonce: ${"n".repeat(32)}`);
-    expect(message).toContain("Expiration Time: ");
-    expect(message).toContain("costs no gas and authorises no transfer");
-  });
-
-  it("expires, and rejects a clock from the future", () => {
-    const now = 1_700_000_000_000;
-    expect(issuedAtProblem(now, now)).toBeNull();
-    expect(issuedAtProblem(now - 6 * 60 * 1000, now)).toBe("expired");
-    expect(issuedAtProblem(now + 5 * 60 * 1000, now)).toBe("future");
-    expect(issuedAtProblem(Number.NaN, now)).toBe("expired");
   });
 });
 

@@ -1,11 +1,9 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Bell, Ellipsis, Globe, Menu } from "lucide-react";
 import { LogoMark } from "@/components/shared/Logo";
 import { firstName, initials, useAuth } from "@/hooks/useAuth";
 import type { AppProject } from "@/lib/appgen/projects";
 import { APP_TEMPLATES, type AppTemplate } from "@/lib/coding-agent/app-templates";
-import { CODING_AGENT_ONLY } from "@/lib/features";
 import { ago } from "@/lib/coding-agent/steps";
 import { greeting } from "@/lib/coding-agent/greeting";
 import { cn } from "@/lib/utils";
@@ -138,23 +136,6 @@ export function Landing({
           <TabButton active={tab === "templates"} onClick={() => onTab("templates")}>
             Templates
           </TabButton>
-          {!CODING_AGENT_ONLY && (
-            <>
-              <Link
-                to="/launchkit/marketplace"
-                className="px-3 py-3.5 text-[14.5px] text-muted-foreground transition hover:text-foreground sm:px-4"
-              >
-                Marketplace
-              </Link>
-              <Link
-                to="/launchkit/marketplace"
-                aria-label="Open the marketplace"
-                className="ml-auto rounded-full p-2 text-muted-foreground hover:text-foreground"
-              >
-                <ArrowUpRight className="h-5 w-5" />
-              </Link>
-            </>
-          )}
         </div>
       </div>
 

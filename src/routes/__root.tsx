@@ -10,52 +10,23 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { lazy, Suspense, useEffect, type ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CookieBanner } from "@/components/consent/CookieBanner";
 import { WaitlistGate } from "@/components/access/WaitlistGate";
-import { CODING_AGENT_ONLY, switchedOff } from "@/lib/features";
+import { switchedOff } from "@/lib/features";
 import { Toaster } from "@/components/ui/sonner";
-import { SplashScreen } from "@/components/pwa/SplashScreen";
 import { useTheme } from "@/lib/theme";
 import { crossHostTarget } from "@/lib/site-hosts";
 
-// The wallet stack (wagmi, connectors) belongs to the legacy builder pages.
-// The Coding Agent connects no wallet, so in that build it is never loaded:
-// no wallet code, no wallet SDK analytics, nothing reconnecting on its own.
-const Web3Provider = CODING_AGENT_ONLY
-  ? null
-  : lazy(() => import("@/components/web3/Web3Provider").then((m) => ({ default: m.Web3Provider })));
-
-// The full site's shell (sidebar, network banner) is loaded only when it is
-// the one served; the Coding Agent has the whole window.
-const AppShell = CODING_AGENT_ONLY
-  ? null
-  : lazy(() => import("@/components/layout/AppShell").then((m) => ({ default: m.AppShell })));
-
+/** The page around everything but the agent's own full-window pages. */
 function Shell({ children }: { children: ReactNode }) {
-  if (!AppShell) {
-    return (
-      <div className="flex min-h-screen w-full flex-col bg-background text-foreground">
-        <main className="min-w-0 flex-1">{children}</main>
-      </div>
-    );
-  }
   return (
-    <Suspense fallback={null}>
-      <AppShell>{children}</AppShell>
-    </Suspense>
-  );
-}
-
-function Wallets({ children }: { children: ReactNode }) {
-  if (!Web3Provider) return <>{children}</>;
-  return (
-    <Suspense fallback={null}>
-      <Web3Provider>{children}</Web3Provider>
-    </Suspense>
+    <div className="flex min-h-screen w-full flex-col bg-background text-foreground">
+      <main className="min-w-0 flex-1">{children}</main>
+    </div>
   );
 }
 import { currentHost } from "@/lib/current-host";
@@ -67,7 +38,7 @@ function NotFoundComponent() {
         <h1 className="text-7xl font-bold text-primary">404</h1>
         <p className="mt-4 text-muted-foreground">Route not found in DevStation.</p>
         <a href="/" className="mt-6 inline-block text-primary hover:underline">
-          {CODING_AGENT_ONLY ? "> open DevStation" : "> return to overview"}
+          {"> open DevStation"}
         </a>
       </div>
     </div>
@@ -115,9 +86,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content",
       },
       {
-        title: CODING_AGENT_ONLY
-          ? "DevStation: build apps and contracts with an agent"
-          : "DevStation: the AI agent for apps and smart contracts",
+        title: "DevStation: build apps and contracts with an agent",
       },
       // PWA: installable as an app ("Add to Home Screen").
       { name: "theme-color", content: "#0a0e13" },
@@ -191,7 +160,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="dark">
+    // The inline script below may swap "dark" for "light" before React loads,
+    // so the class on <html> is expected to differ from the server's.
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         {/* Apply the persisted theme before paint to avoid a flash of dark. */}
         <script
@@ -214,8 +185,6 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const hydrateTheme = useTheme((s) => s.hydrate);
   const pathname = useRouterState({ select: (r) => r.location.pathname });
-  // With only the Coding Agent on, "/" is the agent, not the landing page.
-  const isLanding = pathname === "/" && !CODING_AGENT_ONLY;
   // The docs are their own site, with their own header and navigation, rather
   // than a page inside the console's sidebar.
   const isDocs =
@@ -262,20 +231,16 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <Wallets>
-        {isLanding || isDocs ? (
+      {isDocs ? (
+        <Outlet />
+      ) : (
+        <Shell>
           <Outlet />
-        ) : (
-          <Shell>
-            <Outlet />
-          </Shell>
-        )}
-        <WaitlistGate />
-        <Toaster />
-        <CookieBanner />
-        {/* A builder opens straight into the product, no splash in front. */}
-        {!CODING_AGENT_ONLY && <SplashScreen />}
-      </Wallets>
+        </Shell>
+      )}
+      <WaitlistGate />
+      <Toaster />
+      <CookieBanner />
     </QueryClientProvider>
   );
 }

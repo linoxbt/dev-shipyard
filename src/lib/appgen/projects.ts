@@ -16,8 +16,12 @@
 import { idbAvailable, idbGet, idbSet, idbWorks } from "./idb";
 import { create } from "zustand";
 import { z } from "zod";
-import type { ChatMessage } from "@/lib/ai";
 import type { AgentQuestion } from "@/lib/coding-agent/steps";
+
+export interface ChatMessage {
+  role: "user" | "assistant";
+  content: string;
+}
 
 const STORAGE_KEY = "devstation-apps-v1";
 

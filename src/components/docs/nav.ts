@@ -1,7 +1,6 @@
 // Single source of truth for the docs navigation: the sidebar, the search
 // palette, the breadcrumb above each page, and the prev/next links under it.
-// With only the Coding Agent on, the pages that deployment does not serve
-// are left out, so nothing in the docs leads to a "not found".
+// The Coding Agent's own page and the CLI's.
 
 import { switchedOff } from "@/lib/features";
 
@@ -19,92 +18,12 @@ export interface DocGroup {
 
 const ALL_DOCS: DocGroup[] = [
   {
-    group: "Getting Started",
+    group: "Coding Agent",
     items: [
-      {
-        to: "/docs",
-        label: "Introduction",
-        description: "What DevStation is, and where each part of it lives.",
-      },
-      {
-        to: "/docs/quickstart",
-        label: "Quickstart",
-        description: "Connect a wallet and deploy your first contract.",
-      },
-      {
-        to: "/docs/networks",
-        label: "Networks",
-        description: "QIE and BOT Chain: chain IDs, RPCs, explorers, faucets.",
-      },
-      {
-        to: "/docs/wallets",
-        label: "Wallets",
-        description: "Browser wallets, the DevStation wallet, and network mismatches.",
-      },
-    ],
-  },
-  {
-    group: "Console",
-    items: [
-      {
-        to: "/docs/console",
-        label: "Overview & Analytics",
-        description: "The overview, analytics, leaderboard and settings.",
-      },
-      {
-        to: "/docs/dashboard",
-        label: "Builder Dashboard",
-        description: "Your dashboard, public profiles, achievements and tiers.",
-      },
-      {
-        to: "/docs/qie-id",
-        label: "QIE ID",
-        description: ".qie names: how they are registered, read and shown.",
-      },
-    ],
-  },
-  {
-    group: "Build",
-    items: [
-      {
-        to: "/docs/launchkit",
-        label: "Deploy a Contract",
-        description: "Built-in templates and the three-step deploy flow.",
-      },
-      {
-        to: "/docs/editor",
-        label: "Contract Editor",
-        description: "Write, compile and deploy Solidity in the browser.",
-      },
-      {
-        to: "/docs/ai",
-        label: "Code with AI",
-        description: "Chat and Agent modes, providers and API keys.",
-      },
       {
         to: "/docs/coding-agent",
         label: "How DevStation works",
         description: "Build an app from a prompt, publish it, and everything in between.",
-      },
-      {
-        to: "/docs/apps",
-        label: "Apps & Publishing",
-        description: "Your apps, publishing to <name>.devstation.online, pushing to GitHub.",
-      },
-    ],
-  },
-  {
-    group: "Marketplace",
-    items: [
-      {
-        to: "/docs/marketplace",
-        label: "Buying & Deploying",
-        description: "Browse, buy, tip and deploy templates, apps, skills and UI kits.",
-      },
-      {
-        to: "/docs/selling",
-        label: "Selling & Earnings",
-        description: "List your work, pricing models, featuring, fees and withdrawals.",
       },
     ],
   },
@@ -150,51 +69,6 @@ const ALL_DOCS: DocGroup[] = [
         to: "/docs/cli/troubleshooting",
         label: "Troubleshooting",
         description: "devstation doctor, common symptoms, upgrading and uninstalling.",
-      },
-    ],
-  },
-  {
-    group: "Routebook",
-    items: [
-      {
-        to: "/docs/routebook",
-        label: "Inspect Transactions",
-        description: "Decode a transaction into calls, arguments, transfers and events.",
-      },
-      {
-        to: "/docs/labels",
-        label: "Label Registry",
-        description: "Human-readable names for contracts, stored onchain.",
-      },
-    ],
-  },
-  {
-    group: "Explorer",
-    items: [
-      {
-        to: "/docs/explorer",
-        label: "Block Explorer",
-        description: "Blocks, transactions, addresses, tokens and contracts.",
-      },
-      {
-        to: "/docs/verification",
-        label: "Contract Verification",
-        description: "Publish a contract's source on the network explorer.",
-      },
-    ],
-  },
-  {
-    group: "Reference",
-    items: [
-      {
-        to: "/docs/registries",
-        label: "Contracts & Registries",
-        description: "The contracts DevStation runs on, and their addresses.",
-      },
-      {
-        to: "/docs/faq",
-        label: "FAQ",
-        description: "Common questions about DevStation.",
       },
     ],
   },

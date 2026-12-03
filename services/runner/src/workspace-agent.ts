@@ -61,7 +61,7 @@ import { indexWorkspace, openStore } from "../../../src/lib/agent/memory/workspa
 import type { MemoryStore } from "../../../src/lib/agent/memory/store";
 import { filesFromArchive, readTarGz } from "../../../src/lib/repo-archive";
 import { parseRepo } from "../../../src/lib/github-repos";
-import { sandboxEnabled } from "./repo-agent";
+import { sandboxEnabled } from "./sandbox-mode";
 import { LIMITS } from "./limits";
 import { stateDir } from "./state-dir";
 

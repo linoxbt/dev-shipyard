@@ -3,16 +3,10 @@ import { isPassthrough } from "@/lib/site-hosts";
 
 // Which of DevStation's features this deployment serves.
 //
-// The app is currently shipped as the Coding Agent alone. Every other feature
-// (the explorer, analytics, the dashboard, the marketplace, the contract
-// editor, deploys, the routebook, settings and the rest of the docs) is still
-// in the code base, untouched, but switched off: its pages are not found and
-// nothing links to them. Nothing redirects; the agent has one address, "/".
-//
-// The agent is served at "/", with no landing page in front of it, the way
-// builder apps like Base44 and Muse open straight into the product.
-//
-// To bring everything back, set VITE_CODING_AGENT_ONLY=0 at build time.
+// DevStation is the Coding Agent. The old console it grew out of (the
+// explorer, analytics, the marketplace, the contract editor and the rest) has
+// been removed; its old addresses are not found, and nothing redirects. The
+// agent has one address, "/", with no landing page in front of it.
 
 export { CODING_AGENT_ONLY };
 

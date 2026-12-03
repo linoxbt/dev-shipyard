@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "@tanstack/react-router";
 import {
   LayoutTemplate,
   MessageSquareHeart,
@@ -17,8 +16,6 @@ import {
   Moon,
   Pencil,
   Rocket,
-  Settings,
-  Store,
   Sun,
   Terminal,
   Trash2,
@@ -26,7 +23,7 @@ import {
   Users,
   Gauge,
 } from "lucide-react";
-import { CODING_AGENT_ONLY, servedInAgentOnly } from "@/lib/features";
+import { servedInAgentOnly } from "@/lib/features";
 import { useTheme } from "@/lib/theme";
 import { initials, useAuth } from "@/hooks/useAuth";
 import { useConsent } from "@/lib/consent";
@@ -173,11 +170,6 @@ export function AccountSheet({
       <SheetRow icon={Terminal} href={docsHref("/docs/cli/install")}>
         Install the CLI
       </SheetRow>
-      {!CODING_AGENT_ONLY && (
-        <Link to="/settings" onClick={onClose} className="block">
-          <SheetRow icon={Settings}>Settings</SheetRow>
-        </Link>
-      )}
 
       {account && (
         <>
@@ -289,7 +281,7 @@ export function UpdatesBody({
         )
       ) : (
         <div className="mt-4 space-y-5">
-          {NEWS.filter((n) => !CODING_AGENT_ONLY || servedInAgentOnly(n.href)).map((n) => (
+          {NEWS.filter((n) => servedInAgentOnly(n.href)).map((n) => (
             <a key={n.title} href={docsHref(n.href)} className="group block">
               <div
                 className={cn(
@@ -394,11 +386,6 @@ export function ProjectSheet({
       <SheetRow icon={Pencil} onClick={act(onRename)}>
         Rename
       </SheetRow>
-      {!CODING_AGENT_ONLY && (
-        <Link to="/launchkit/marketplace/sell" onClick={onClose} className="block">
-          <SheetRow icon={Store}>Sell on the marketplace</SheetRow>
-        </Link>
-      )}
       <div className="my-2 border-t border-border" />
       {confirming ? (
         <div className="mt-2 rounded-2xl border border-danger/40 bg-danger/5 p-3">

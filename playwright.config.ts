@@ -2,8 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 // Browser smoke tests against the real app (dev server). They check what unit
 // tests cannot: pages render without console errors or sideways scrolling,
-// same-origin requests get through the cross-site guard, and the editor
-// compiles a contract with checksum-verified solc and OpenZeppelin.
+// and same-origin requests get through the cross-site guard.
 const PORT = Number(process.env.E2E_PORT ?? 4173);
 
 export default defineConfig({

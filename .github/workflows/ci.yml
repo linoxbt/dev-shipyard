@@ -61,12 +61,6 @@ jobs:
       - name: Unit tests
         run: bun test ./src ./bench ./scripts
 
-      - name: Contract artifacts match the source
-        run: bun run scripts/check-contracts.ts
-
-      - name: Contract behaviour tests
-        run: bun test ./contracts/test
-
       - name: Dependency audit
         # High and critical only: the lower tiers are dominated by advisories
         # in dev-only transitive packages with no exploitable path here.
@@ -82,9 +76,9 @@ jobs:
         env:
           # The output production serves (Vercel), not a stand-in.
           NITRO_PRESET: vercel
-          # Nitro's final bundling step exceeds Node's default ~2GB old-space
-          # heap for this app's dependency graph (the legacy builder's wallet
-          # SDKs and Monaco): see DEPLOYMENT.md. A GitHub runner has the memory.
+          # Nitro's final bundling step can exceed Node's default ~2GB
+          # old-space heap (Monaco is large): see DEPLOYMENT.md. A GitHub
+          # runner has the memory.
           NODE_OPTIONS: --max-old-space-size=8192
 
   secrets:
@@ -100,8 +94,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   # The app in a real browser: pages render without errors or sideways
-  # scrolling, the cross-site guard lets same-origin requests through, and the
-  # editor compiles against checksum-verified solc and OpenZeppelin.
+  # scrolling, and the cross-site guard lets same-origin requests through.
   e2e:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -124,15 +117,8 @@ jobs:
       - name: Install Chromium
         run: bunx playwright install --with-deps chromium
 
-      - name: Browser smoke tests, as deployed (the Coding Agent only)
+      - name: Browser smoke tests
         run: bun run test:e2e
-
-      # Every other feature is switched off in the deployed app but still in
-      # the code; this run keeps it working for the day it is switched back on.
-      - name: Browser smoke tests (every feature on)
-        run: bun run test:e2e
-        env:
-          VITE_CODING_AGENT_ONLY: "0"
 
       - uses: actions/upload-artifact@v4
         if: failure()

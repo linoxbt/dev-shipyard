@@ -1,27 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-// The app can be built as the Coding Agent alone (the default, see
-// src/lib/features.ts) or with every feature. CI runs this file both ways, so
-// the features that are switched off keep being checked and still work the
-// day they are switched back on.
-const AGENT_ONLY = (process.env.VITE_CODING_AGENT_ONLY ?? "1") !== "0";
-
-const AGENT_PAGES = ["/", "/docs/coding-agent", "/docs/cli/install"];
-
-const FULL_PAGES = [
-  "/",
-  "/overview",
-  "/explorer/mainnet",
-  "/launchkit/marketplace",
-  "/launchkit/editor",
-  "/routebook",
-  "/docs",
-  "/launchkit/projects",
-  "/launchkit/coding-agent",
-  "/leaderboard",
-];
-
-const PAGES = AGENT_ONLY ? AGENT_PAGES : FULL_PAGES;
+const PAGES = ["/", "/docs/coding-agent", "/docs/cli/install"];
 
 /** Console errors and uncaught exceptions while `path` loads and settles. */
 async function load(page: Page, path: string): Promise<string[]> {
@@ -47,18 +26,14 @@ for (const path of PAGES) {
   });
 }
 
-for (const path of AGENT_ONLY
-  ? ["/"]
-  : ["/", "/launchkit/marketplace", "/explorer/mainnet", "/launchkit/coding-agent"]) {
-  test(`${path} has no sideways scroll on a phone`, async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    await load(page, path);
-    const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - window.innerWidth,
-    );
-    expect(overflow).toBeLessThanOrEqual(0);
-  });
-}
+test("/ has no sideways scroll on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await load(page, "/");
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
+});
 
 test("security headers are on every page", async ({ request }) => {
   const res = await request.get("/");
@@ -92,15 +67,14 @@ test("cross-site POSTs are refused before any route runs", async ({ request }) =
   expect(res.status()).toBe(403);
 });
 
-test("with only the Coding Agent on, the app opens straight into it", async ({ page }) => {
-  test.skip(!AGENT_ONLY, "the full app has a landing page");
+test("the app opens straight into the Coding Agent", async ({ page }) => {
   const home = await page.goto("/", { waitUntil: "networkidle" });
   expect(home?.status()).toBe(200);
   // The greeting changes with the time of day and the visit; it always asks
   // a question above the box to describe the app in.
   await expect(page.locator("[data-agent-home] h1")).toContainText("?");
   await expect(page.getByPlaceholder(/Describe the app/)).toBeVisible();
-  // Every other page, the agent's old address included, does not exist.
+  // The old console's pages, the agent's old address included, do not exist.
   // Nothing forwards anywhere: the address stays what was asked for.
   for (const path of [
     "/launchkit/coding-agent",
@@ -112,23 +86,6 @@ test("with only the Coding Agent on, the app opens straight into it", async ({ p
     expect(res?.status(), path).toBe(404);
     expect(new URL(page.url()).pathname, path).toBe(path);
   }
-});
-
-test("the editor compiles an OpenZeppelin contract with verified sources", async ({ page }) => {
-  test.skip(AGENT_ONLY, "the editor is switched off; the full-app run checks it");
-  test.skip(!!process.env.E2E_OFFLINE, "needs binaries.soliditylang.org and jsDelivr");
-  await page.goto("/launchkit/editor", { waitUntil: "networkidle" });
-  const result = await page.evaluate(async () => {
-    const m = await import("/src/lib/compiler.ts");
-    const src =
-      'pragma solidity ^0.8.20; import "@openzeppelin/contracts/token/ERC20/ERC20.sol";' +
-      ' contract T is ERC20 { constructor() ERC20("T","T") { _mint(msg.sender, 1e18); } }';
-    const r = await m.compile({ sources: { "T.sol": src }, version: "0.8.26", mainFile: "T.sol" });
-    return { status: r.status, imports: (r.resolvedImports ?? []).length, errors: r.errors ?? [] };
-  });
-  expect(result.errors).toEqual([]);
-  expect(result.status).toBe("success");
-  expect(result.imports).toBeGreaterThan(0);
 });
 
 test("the service worker registers with this build's version", async ({ page }) => {
@@ -143,7 +100,7 @@ test("the service worker registers with this build's version", async ({ page }) 
 });
 
 test("the cookie notice asks once, and the policy is there", async ({ page }) => {
-  await page.goto(AGENT_ONLY ? "/" : "/docs/coding-agent", { waitUntil: "networkidle" });
+  await page.goto("/", { waitUntil: "networkidle" });
   const notice = page.getByRole("dialog", { name: "Cookie preferences" });
   await expect(notice).toBeVisible();
   await notice.getByRole("button", { name: "Reject all" }).click();
