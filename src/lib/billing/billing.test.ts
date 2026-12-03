@@ -302,4 +302,21 @@ describe("payments becoming credit and Pro", () => {
     );
     expect(applied[1]).toMatchObject({ p_kind: "pro", p_billing: "pass", p_period_end: null });
   });
+
+  it("refuses a Paystack charge that claims to buy more than it paid for", async () => {
+    applied.length = 0;
+    const charge = (amount: number, metadata: Record<string, unknown>) => ({
+      event: "charge.success",
+      data: { reference: "ds_x_1", status: "success", amount, currency: "USD", metadata },
+    });
+    // A transaction started outside checkout: Pro for one cent, paid in full.
+    await webhook("paystack", charge(1, { owner: OWNER, kind: "pro", amount_usd: "0.01" }));
+    // Top-ups outside the amounts checkout offers.
+    await webhook("paystack", charge(100, { owner: OWNER, kind: "topup", amount_usd: "1.00" }));
+    await webhook(
+      "paystack",
+      charge(500_000, { owner: OWNER, kind: "topup", amount_usd: "5000.00" }),
+    );
+    expect(applied).toEqual([]);
+  });
 });

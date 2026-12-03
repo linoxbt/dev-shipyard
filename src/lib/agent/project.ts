@@ -180,16 +180,23 @@ export function installCommand(
   name: string,
   opts: { version?: string; dev?: boolean } = {},
 ): string {
-  const version = opts.version?.trim();
+  // Checked again here, whoever calls this: a version with anything a shell
+  // reads as syntax is dropped rather than run.
+  const raw = opts.version?.trim();
+  const version = raw && /^[A-Za-z0-9.^~*+_=<> -]+$/.test(raw) ? raw : undefined;
+  // Single-quoted, so a range such as ">=1 <2" reaches the package manager
+  // as one argument instead of being read by the shell as redirections. The
+  // checks above leave no quote in either part to break out with.
+  const q = (part: string) => (/^[A-Za-z0-9@._/=+^~-]+$/.test(part) ? part : `'${part}'`);
   switch (ecosystem) {
     case "npm":
-      return `npm install ${opts.dev ? "-D " : ""}${name}${version ? `@${version}` : ""}`;
+      return `npm install ${opts.dev ? "-D " : ""}${q(`${name}${version ? `@${version}` : ""}`)}`;
     case "pip":
-      return `pip install ${name}${version ? `==${version}` : ""}`;
+      return `pip install ${q(`${name}${version ? `==${version}` : ""}`)}`;
     case "cargo":
-      return `cargo add ${name}${version ? ` --vers ${version}` : ""}`;
+      return `cargo add ${q(name)}${version ? ` --vers ${q(version)}` : ""}`;
     case "go":
-      return `go get ${name}${version ? `@${version}` : ""}`;
+      return `go get ${q(`${name}${version ? `@${version}` : ""}`)}`;
   }
 }
 

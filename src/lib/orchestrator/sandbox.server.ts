@@ -346,6 +346,33 @@ export function ownerOfSandbox(tags: Record<string, string> | undefined): string
   return owner && /^0x[0-9a-f]{40}$/.test(owner) ? owner : null;
 }
 
+/**
+ * Whether anyone besides the owner has ever been let in to build on this
+ * machine, as this site recorded it (markSandboxShared). A builder's commands
+ * run on the same machine as the owner's, and anything they leave there
+ * (a changed agent server, a process still running) outlives their removal,
+ * so a machine that was ever shared never receives the owner's connected
+ * accounts again. Never read from the machine itself.
+ */
+export function sandboxShared(tags: Record<string, string> | undefined): boolean {
+  return tags?.shared === "1";
+}
+
+/** Record that a project's machine has been shared with a builder. */
+export async function markSandboxShared(workspace: string): Promise<boolean> {
+  if (!sandboxHostEnabled()) return false;
+  const ids = splitId(workspace);
+  if (!ids) return false;
+  try {
+    const sandbox = await Sandbox.get({ ...sandboxCredentials(), name: ids.name });
+    if (sandboxShared(sandbox.tags)) return true;
+    await sandbox.update({ tags: { ...(sandbox.tags ?? {}), shared: "1" } });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /** Machines made before owners were recorded on them (owner tags shipped
  *  2026-11-02 18:54 UTC). Only these can have an owner recorded later. */
 export const OWNER_TAGS_SINCE = Date.parse("2026-11-02T19:10:00Z");
@@ -502,12 +529,16 @@ export async function sandboxRunner(
       // The turn is written now, against the owner this site recorded.
       let owner = ownerOfSandbox(sandbox.tags);
       const sender = (init.owner ?? "").toLowerCase();
-      if (owner === null && init.claimed && /^0x[0-9a-f]{40}$/.test(sender)) {
+      const shared = sandboxShared(sandbox.tags);
+      // A shared machine's owner is never taken from the machine's own word.
+      if (owner === null && !shared && init.claimed && /^0x[0-9a-f]{40}$/.test(sender)) {
         owner = await adoptLegacyOwner(sandbox, base, token, ids.inner, sender, caller);
       }
       init = {
         ...init,
-        body: await init.turn(owner ?? sender, owner !== null && owner === sender),
+        // Connected accounts go only to the owner's own turns, and only on a
+        // machine nobody else has ever built on.
+        body: await init.turn(owner ?? sender, owner !== null && owner === sender && !shared),
       };
     }
     // A message is work about to happen: keep the machine up for it.

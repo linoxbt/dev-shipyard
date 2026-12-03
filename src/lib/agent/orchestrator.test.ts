@@ -241,6 +241,21 @@ describe("the agent loop", () => {
     expect(all).toContain("[redacted]");
   });
 
+  it("never hands the person's tokens to the model in a tool's output", async () => {
+    // A token with no recognisable shape (a UUID, as Railway's are): only its
+    // exact value can catch it.
+    const token = "3f2b8c1e-9a4d-4e7b-8c21-5d6f7a8b9c0d";
+    const workspace = ws({ "env.txt": `RAILWAY_API_TOKEN=${token}\n` });
+    const provider = new MockProvider([
+      { toolCalls: [{ id: "1", name: "read_file", input: { path: "env.txt" } }] },
+      { text: "done" },
+    ]);
+    await new Orchestrator({ provider, workspace, secrets: [token] }).run("show env");
+    const seen = JSON.stringify(provider.calls[1].messages);
+    expect(seen).not.toContain(token);
+    expect(seen).toContain("[redacted]");
+  });
+
   it("feeds a tool's real output back, rather than assuming it worked", async () => {
     const workspace = ws({ "greet.js": GREET });
     const provider = new MockProvider([

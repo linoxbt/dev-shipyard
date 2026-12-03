@@ -159,11 +159,34 @@ export async function applyPaystack(tx: PaystackTransaction | Json): Promise<boo
   const amountUsd = Number(m.amount_usd);
   if (!owner || !OWNER.test(owner) || !kind || !(amountUsd > 0)) return false;
   const config = billingConfig();
+  // The metadata is whatever the transaction was started with, and a
+  // transaction can be started outside DevStation's checkout: what it claims
+  // to buy must cost what DevStation charges for it. Pro is the Pro price;
+  // a top-up is within the amounts checkout offers.
+  const priced =
+    kind === "pro"
+      ? amountUsd + 0.005 >= config.proPriceUsd
+      : amountUsd + 0.005 >= config.minTopUpUsd && amountUsd <= config.maxTopUpUsd + 0.005;
   const currency = String(t.currency ?? "").toUpperCase();
   const expected = paystackMinor(amountUsd, currency, config.paystackRate);
   // Paid in the currency it was asked in, and in full (a cent of rounding
   // aside): a doctored amount buys nothing.
-  if (currency !== config.paystackCurrency || Number(t.amount) + 1 < expected) return false;
+  if (!priced || currency !== config.paystackCurrency || Number(t.amount) + 1 < expected) {
+    // A successful charge that buys nothing is logged, so a real payment
+    // refused here (a price or rate changed since checkout) can be found and
+    // put right by hand rather than lost.
+    console.error("paystack charge not applied", {
+      reference: String(t.reference ?? ""),
+      owner,
+      kind,
+      amountUsd,
+      currency,
+      amount: Number(t.amount),
+      expected,
+      reason: !priced ? "price" : currency !== config.paystackCurrency ? "currency" : "amount",
+    });
+    return false;
+  }
   return applyPayment({
     owner,
     provider: "paystack",

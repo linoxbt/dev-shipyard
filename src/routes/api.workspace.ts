@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
+  markSandboxShared,
   sandboxHostEnabled,
   sandboxRunner,
   splitId,
@@ -621,6 +622,14 @@ export const Route = createFileRoute("/api/workspace")({
             return Response.json(sent.body);
           }
           if (sent.status === 404 && data.restore) {
+            // A new machine, the same as "create": held to the same limits, or
+            // a message to a made-up id would start machines without any.
+            if (
+              !(await checkRateLimit(`workspace:start:${key}`, START_LIMIT, WINDOW_MS)) ||
+              !(await checkRateLimit(`workspace:start-owner:${owner}`, OWNER_DAILY_STARTS, DAY_MS))
+            ) {
+              return fail("rate_limited", "Too many workspaces started. Try again later.", 429);
+            }
             const made = await create(
               request,
               owner,
@@ -659,6 +668,11 @@ export const Route = createFileRoute("/api/workspace")({
               "This account has not been added to that app. Ask its owner to add it by your email.",
               403,
             );
+          }
+          // A builder opening the project: its machine is shared from now on,
+          // and never again receives the owner's connected accounts.
+          if (members.body.role !== "owner" && sandboxHostEnabled()) {
+            await markSandboxShared(data.id);
           }
           const [view, files] = await Promise.all([
             runner(request, path, { owner }),
@@ -702,6 +716,11 @@ export const Route = createFileRoute("/api/workspace")({
               }),
             },
           );
+          // A builder added: the machine counts as shared from now on (see
+          // sandboxShared), whatever happens to the builder later.
+          if (result.ok && data.remove !== true && sandboxHostEnabled()) {
+            await markSandboxShared(data.id);
+          }
           return Response.json(result.body, { status: result.status });
         }
 

@@ -544,6 +544,25 @@ describe("what the agent may do with nobody to ask", () => {
     expect(personApproves(mainnet, "deploy my token")).toBe(false);
     expect(personApproves(mainnet, "deploy my token to mainnet")).toBe(true);
   });
+
+  it("counts any network it cannot place as mainnet", async () => {
+    const { spendsRealMoney } = await import("./workspace-agent");
+    const k = "--private-key $DEPLOYER_PRIVATE_KEY";
+    // Mainnets the old list of hosts missed.
+    expect(spendsRealMoney(`cast send 0xabc --rpc-url https://eth.drpc.org ${k}`)).toBe(true);
+    expect(spendsRealMoney(`forge create T --rpc-url https://1rpc.io/eth ${k}`)).toBe(true);
+    expect(spendsRealMoney("npx hardhat run scripts/deploy.ts --network ethereum")).toBe(true);
+    expect(spendsRealMoney(`forge script S --broadcast ${k}`)).toBe(true);
+    // Test networks and local chains.
+    expect(spendsRealMoney(`forge create T --rpc-url https://sepolia.base.org ${k}`)).toBe(false);
+    expect(spendsRealMoney("npx hardhat run scripts/deploy.ts --network qieTestnet")).toBe(false);
+    expect(spendsRealMoney(`cast send 0xabc --rpc-url http://127.0.0.1:8545 ${k}`)).toBe(false);
+    expect(spendsRealMoney(`forge create T --chain-id 11155111 ${k}`)).toBe(false);
+    // Naming a mainnet wins over a testnet-looking word elsewhere.
+    expect(spendsRealMoney(`forge create Testnet --rpc-url https://mainnet.base.org ${k}`)).toBe(
+      true,
+    );
+  });
 });
 
 describe("connected accounts the agent may not use", () => {

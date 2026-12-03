@@ -4,6 +4,7 @@ import {
   routeOf,
   sandboxCredentials,
   sandboxHostEnabled,
+  sandboxShared,
   sandboxRunner,
   splitId,
 } from "./sandbox.server";
@@ -160,5 +161,13 @@ describe("sandboxCredentials", () => {
         SANDBOX_VERCEL_PROJECT_ID: "prj_y",
       }),
     ).toEqual({ token: "t", teamId: "team_x", projectId: "prj_y" });
+  });
+});
+
+describe("sandboxShared", () => {
+  it("counts a machine as shared only on this site's own tag", () => {
+    expect(sandboxShared(undefined)).toBe(false);
+    expect(sandboxShared({ app: "devstation", owner: `0x${"a".repeat(40)}` })).toBe(false);
+    expect(sandboxShared({ app: "devstation", shared: "1" })).toBe(true);
   });
 });

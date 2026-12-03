@@ -99,3 +99,22 @@ describe("the deployer key stays out of sight", () => {
     expect(out).not.toContain(Buffer.from(key.slice(2), "hex").toString("base64").slice(0, 20));
   });
 });
+
+describe("walletFileProblem", () => {
+  it("stops a shell command that reaches for the deployer key", async () => {
+    const { walletFileProblem } = await import("./wallet");
+    expect(walletFileProblem("cat .devstation/wallet.json")).not.toBeNull();
+    expect(
+      walletFileProblem("cast send 0x1 --private-key $(jq -r .privateKey .devstation/wallet.json)"),
+    ).not.toBeNull();
+    expect(walletFileProblem("npm run build")).toBeNull();
+    expect(walletFileProblem("forge test")).toBeNull();
+  });
+});
+
+describe("walletFileProblem, narrowly", () => {
+  it("lets ordinary searches that mention a key name through", async () => {
+    const { walletFileProblem } = await import("./wallet");
+    expect(walletFileProblem("grep -rn privateKey src/")).toBeNull();
+  });
+});

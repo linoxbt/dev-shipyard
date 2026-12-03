@@ -986,15 +986,33 @@ export function personApproves(
   if (op.startsWith("project.delete")) return said(/\bdelete\b/i);
   if (op.startsWith("chain.transact")) {
     const command = String(request.input?.command ?? "");
-    const mainnet = MAINNET.test(command);
-    return !mainnet || said(/\bmain\s?net\b/i);
+    return !spendsRealMoney(command) || said(/\bmain\s?net\b/i);
   }
   return true;
 }
 
-/** RPC hosts and chain ids that mean real money. */
+/**
+ * Whether an on-chain command may spend real money. It fails safe: a command
+ * counts as mainnet unless it plainly names a test network or a local chain,
+ * and naming a mainnet anywhere wins. Guessing mainnet from a list of RPC
+ * hosts missed most of them (eth.drpc.org, 1rpc.io/eth, --network ethereum).
+ */
+export function spendsRealMoney(command: string): boolean {
+  if (MAINNET.test(command)) return true;
+  return !(TESTNET.test(command) || LOCAL.test(command));
+}
+
+/** Names, hosts and chain ids that mean real money. */
 const MAINNET =
-  /--chain(-id)?[= ](1|10|56|137|8453|42161|43114|1990)\b|mainnet|eth\.llamarpc|cloudflare-eth|rpc\.ankr\.com\/eth(\b|\/)|polygon-rpc\.com|bsc-dataseed|arb1\.arbitrum|mainnet\.base\.org|mainnet\.optimism/i;
+  /--chain(-id)?[= ](1|10|56|137|250|324|1990|8453|42161|43114|59144|534352)\b|main\s?net|--network[= ](ethereum|eth|polygon|matic|bsc|binance|arbitrum|optimism|base|avalanche|avax|linea|scroll|zksync|fantom|gnosis)\b/i;
+
+/** Test networks: by name, or by chain id. */
+const TESTNET =
+  /testnet|sepolia|holesky|hoodi|goerli|amoy|mumbai|fuji|chapel|devnet|--chain(-id)?[= ](11155111|17000|560048|80002|84532|421614|11155420|43113|97|59141|534351|300|1983)\b/i;
+
+/** A chain on this machine (anvil, hardhat's own node). */
+const LOCAL =
+  /localhost|127\.0\.0\.1|0\.0\.0\.0|--network[= ](hardhat|localhost|anvil)\b|--chain(-id)?[= ]31337\b/i;
 
 export function workspaceNetworkEnabled(env: NodeJS.ProcessEnv = process.env): boolean {
   return (env.DEVSTATION_WORKSPACE_NETWORK ?? "on").toLowerCase() !== "off";

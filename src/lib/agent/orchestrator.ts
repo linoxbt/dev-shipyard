@@ -38,7 +38,14 @@ import { agentDiff, agentStatus, git as gitOp, type GitOp } from "./git";
 import { cloneDirName, cloneUrlProblem, gitArgsProblem } from "./git-ops";
 import { CODING_AGENT_SYSTEM, GIT_ADDENDUM } from "./system-prompt";
 import { readProjectInstructions } from "./project-instructions";
-import { ensureWallet, onchainCommandProblem, readWallet, redactWallet, walletEnv } from "./wallet";
+import {
+  ensureWallet,
+  onchainCommandProblem,
+  readWallet,
+  redactWallet,
+  walletEnv,
+  walletFileProblem,
+} from "./wallet";
 import { renderContext, retrieve } from "./memory/retrieve";
 import { webSearch, fetchPage } from "./web";
 import type { McpHub } from "./mcp";
@@ -370,6 +377,14 @@ export class Orchestrator {
     return value;
   }
 
+  /** Text with the connected-account tokens and the deployer key taken out,
+   *  for anything the model reads or the conversation keeps. */
+  private hideSecrets(text: string): string {
+    let out = text;
+    for (const secret of this.secretValues()) out = out.split(secret).join(REDACTED);
+    return redactWallet(out, readWallet(this.opts.workspace.root));
+  }
+
   private secretValues(): string[] {
     return (this.opts.secrets ?? []).filter((s) => typeof s === "string" && s.length >= 8);
   }
@@ -589,7 +604,10 @@ export class Orchestrator {
         messages.push({
           role: "tool",
           toolCallId: call.id,
-          content: outcome.output,
+          // The person's connected-account tokens are in the command
+          // environment, so `env` or a verbose CLI can print them; they never
+          // reach the model or the saved conversation by their exact value.
+          content: this.hideSecrets(outcome.output),
           isError: !outcome.ok,
         });
         this.progress(steps, summary, messages);
@@ -846,6 +864,8 @@ export class Orchestrator {
 
     switch (call.name) {
       case "run_shell": {
+        const keyProblem = walletFileProblem(String(args.command ?? ""));
+        if (keyProblem) return { ok: false, output: keyProblem };
         if (args.background === true) {
           const executor = this.opts.executor ?? (this.fallback ??= hostExecutor());
           if (!executor.start) {

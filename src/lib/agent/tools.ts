@@ -196,8 +196,16 @@ export const TOOLS: Record<string, ToolDefinition> = {
         .string()
         .min(1)
         .max(120)
-        .regex(/^[@a-z0-9._/-]+$/i, "not a package name"),
-      version: z.string().max(40).optional(),
+        // Not starting with "-", which a package manager reads as an option.
+        .regex(/^[@a-z0-9._/][@a-z0-9._/-]*$/i, "not a package name"),
+      // The same for the version: it is put after the name in the install
+      // command, so only what versions and ranges are made of (1.2.3, ^4,
+      // ~2.0, >=1 <2, latest, next, 3.0.0-beta.1). No ; | & $ ` or quotes.
+      version: z
+        .string()
+        .max(40)
+        .regex(/^[A-Za-z0-9.^~*+_=<> -]+$/, "not a version")
+        .optional(),
       dev: z.boolean().optional(),
     }),
     resourcesFrom: (a) => [(a as { name: string }).name],

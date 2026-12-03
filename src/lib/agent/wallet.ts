@@ -112,6 +112,19 @@ const ONCHAIN_PROGRAMS = [
 ];
 
 /** Why an on-chain command is refused, or null when it may run. */
+/**
+ * Why a shell command may not run because it reaches for the deployer key's
+ * file, or null. The key is only for the onchain tool, which signs with it
+ * under the network checks; a shell that reads the file could sign anything,
+ * anywhere, around them. Best effort against a determined script (the shell
+ * is a shell), but it stops the plain reads and the accidental ones.
+ */
+export function walletFileProblem(command: string): string | null {
+  return /\.devst|wallet\.json/i.test(command)
+    ? "That command reads DevStation's control folder or the deployer key. Sign and send transactions with the onchain tool, which passes the key as --private-key $DEPLOYER_PRIVATE_KEY; the key itself is never read or printed."
+    : null;
+}
+
 export function onchainCommandProblem(command: string): string | null {
   const c = command.trim();
   if (!c) return "Give the command to run.";
