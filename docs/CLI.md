@@ -29,7 +29,7 @@ This is the reference. `packages/cli/README.md` is the two-minute version.
 The binary carries its own runtime, so nothing needs to be installed first.
 
 ```sh
-curl -fsSL https://devstation.online/install.sh | sh
+curl -fsSL https://console.devstation.online/install.sh | sh
 ```
 
 It downloads the binary for your platform, **checks it against the published
@@ -40,8 +40,8 @@ is not on your `PATH`.
 Pick a specific version, or install somewhere else:
 
 ```sh
-DEVSTATION_VERSION=v0.3.0 curl -fsSL https://devstation.online/install.sh | sh
-DEVSTATION_INSTALL_DIR=/usr/local/bin curl -fsSL https://devstation.online/install.sh | sh
+DEVSTATION_VERSION=v0.3.0 curl -fsSL https://console.devstation.online/install.sh | sh
+DEVSTATION_INSTALL_DIR=/usr/local/bin curl -fsSL https://console.devstation.online/install.sh | sh
 ```
 
 ### By hand

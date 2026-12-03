@@ -5,6 +5,7 @@ import { DOC_NAV, DOC_ORDER, normaliseDocPath, type DocLink } from "@/components
 import { LogoMark } from "@/components/shared/Logo";
 import { useTheme } from "@/lib/theme";
 import { AGENT_PATH } from "@/lib/features";
+import { SOURCE_REPO_URL } from "@/lib/source-repo";
 
 /** Where "home" and "open the app" lead: the agent itself when it is all this
  *  deployment serves (the marketing site and console are another product). */
@@ -162,7 +163,7 @@ function DocsHeader({ onMenu, onSearch }: { onMenu: () => void; onSearch: () => 
             CLI
           </Link>
           <a
-            href="https://github.com/linoxbt/dev-shipyard"
+            href={SOURCE_REPO_URL}
             target="_blank"
             rel="noreferrer"
             className="hover:text-foreground"
@@ -409,7 +410,7 @@ function DocsFooter() {
           Install the CLI
         </Link>
         <a
-          href="https://github.com/linoxbt/dev-shipyard"
+          href={SOURCE_REPO_URL}
           target="_blank"
           rel="noreferrer"
           className="hover:text-foreground"

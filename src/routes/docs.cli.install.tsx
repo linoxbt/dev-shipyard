@@ -59,7 +59,7 @@ function CliInstall() {
       </Callout>
 
       <H3>With the install script (macOS and Linux)</H3>
-      <Code code="curl -fsSL https://devstation.online/install.sh | sh" />
+      <Code code="curl -fsSL https://console.devstation.online/install.sh | sh" />
       <P>
         It downloads the binary for your platform, checks it against <C>SHA256SUMS</C>, and installs
         nothing if they differ. The binary goes to <C>~/.devstation/bin/devstation</C>, and the
@@ -67,8 +67,8 @@ function CliInstall() {
       </P>
       <P>Pick a version, or install somewhere else:</P>
       <Code
-        code={`DEVSTATION_VERSION=v0.2.2 curl -fsSL https://devstation.online/install.sh | sh
-DEVSTATION_INSTALL_DIR=/usr/local/bin curl -fsSL https://devstation.online/install.sh | sh`}
+        code={`DEVSTATION_VERSION=v0.2.2 curl -fsSL https://console.devstation.online/install.sh | sh
+DEVSTATION_INSTALL_DIR=/usr/local/bin curl -fsSL https://console.devstation.online/install.sh | sh`}
       />
 
       <H3>By hand</H3>

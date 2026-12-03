@@ -3,7 +3,7 @@ set -eu
 
 # DevStation installer.
 #
-#   curl -fsSL https://devstation.online/install.sh | sh
+#   curl -fsSL https://console.devstation.online/install.sh | sh
 #
 # Fetches the standalone binary for this machine. It carries its own runtime,
 # so nothing needs to be installed first, which is the whole point of shipping
