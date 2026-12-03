@@ -4,7 +4,7 @@ The terminal agent: **[docs/CLI.md](docs/CLI.md)** — install, use, debug, unin
 
 ## The Coding Agent (what is live)
 
-**<https://devstation-omega.vercel.app>** is DevStation's Coding Agent: you sign in with an emailed code, describe what you want, and an agent researches, builds, tests, previews and deploys it, narrating each step.
+**<https://roots.devstation.online/>** is DevStation's Coding Agent: you sign in with an emailed code, describe what you want, and an agent researches, builds, tests, previews and deploys it, narrating each step.
 
 - **Models:** Qwen 3.8 27B on Fortytwo by default (free); Claude, GPT and Gemini models for accounts with launch credit or Pro. Model keys stay on DevStation's server: each project's sandbox reaches models through `/api/model` with a pass for each turn, and spend is metered per call.
 - **Where the agent works:** one Vercel Sandbox per project, a Linux VM with the internet, where it runs commands, installs packages, takes screenshots with Playwright, and builds the live preview.
