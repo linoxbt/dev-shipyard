@@ -24,8 +24,7 @@ export const Route = createFileRoute("/api/github/callback")({
         const url = new URL(request.url);
         const secure = url.protocol === "https:";
         const returnTo =
-          safeReturnPath(readCookie(request.headers.get("cookie"), RETURN_COOKIE_NAME)) ??
-          "/";
+          safeReturnPath(readCookie(request.headers.get("cookie"), RETURN_COOKIE_NAME)) ?? "/";
         const withParam = (msg: string) =>
           `${returnTo}${returnTo.includes("?") ? "&" : "?"}github=${encodeURIComponent(msg)}`;
         const back = (msg?: string) =>
